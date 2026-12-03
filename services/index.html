@@ -11,7 +11,7 @@
 <style>
 :root{
   --bg:#07080B; --bg2:#0D0F14; --card:#11141B; --line:#1F2430;
-  --ink:#F1F2F5; --muted:#9AA1AE; --dim:#5F6673;
+  --ink:#F1F2F5; --muted:#AEB4C0; --dim:#7E8695;
   --hot:#FF6B3D; --cool:#3DE0D0; --violet:#8B7CFF;
   --ease:cubic-bezier(.2,.75,.15,1);
 }
@@ -73,7 +73,7 @@ h1 .line:nth-child(3) span{animation-delay:.24s}
 /* marquee */
 .marquee{border-block:1px solid var(--line);overflow:hidden;padding:26px 0;background:var(--bg2)}
 .marquee .track{display:flex;width:max-content;animation:slide 32s linear infinite}
-.marquee span{font-family:Syne,sans-serif;font-weight:700;font-size:clamp(26px,3.4vw,44px);padding:0 28px;color:transparent;-webkit-text-stroke:1px #3A4150;white-space:nowrap;transition:color .3s}
+.marquee span{font-family:Syne,sans-serif;font-weight:700;font-size:clamp(26px,3.4vw,44px);padding:0 28px;color:transparent;-webkit-text-stroke:1px #5A6474;white-space:nowrap;transition:color .3s}
 .marquee span:nth-child(3n+1){color:var(--ink);-webkit-text-stroke:0}
 .marquee span.star{color:var(--hot);-webkit-text-stroke:0}
 .marquee:hover .track{animation-play-state:paused}
@@ -92,7 +92,7 @@ h2 .w > span{display:inline-block;transform:translateY(105%);transition:transfor
 .reveal.in{opacity:1;transform:none}
 
 /* services */
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;margin-top:64px;perspective:1200px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:64px;perspective:1200px}
 .svc{position:relative;padding:34px 30px 30px;border-radius:22px;background:var(--card);border:1px solid var(--line);overflow:hidden;transform-style:preserve-3d;transition:transform .5s var(--ease),border-color .4s;min-height:290px;display:flex;flex-direction:column}
 .svc::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,107,61,.16),transparent 45%);opacity:0;transition:opacity .4s;pointer-events:none}
 .svc:hover{border-color:#343B4A}
@@ -201,7 +201,7 @@ footer a:hover{color:var(--ink)}
       <span class="line"><span class="rotator" id="rotator" aria-live="polite"></span></span>
       <span class="line"><span>that work for you.</span></span>
     </h1>
-    <p class="lead">Shopify stores, websites, mobile apps, reporting dashboards and AI automation for businesses that want to sell online and run with less manual work.</p>
+    <p class="lead">Shopify stores, websites, mobile apps, social media and paid ads, reporting dashboards and AI automation for businesses that want to sell online and run with less manual work.</p>
     <div class="hero-cta">
       <span class="magnet"><a class="big-btn" href="#contact" data-hover>Let's talk
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></span>
@@ -243,20 +243,34 @@ footer a:hover{color:var(--ink)}
       </article>
       <article class="svc reveal" data-tilt>
         <span class="num">/04</span>
+        <div class="ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM7 9a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM17 15a3 3 0 1 1 0 6 3 3 0 0 1 0-6z"/><path d="m9.6 10.6 4.8-2.6M9.6 13.4l4.8 2.6"/></svg></div>
+        <h3>Social Media Management</h3>
+        <p>Your brand's social pages run on a plan: content calendar, posting schedule, and monthly reports on what is working.</p>
+        <ul><li>Content plan</li><li>Scheduling</li><li>Page setup</li><li>Reports</li></ul>
+      </article>
+      <article class="svc reveal" data-tilt>
+        <span class="num">/05</span>
+        <div class="ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></div>
+        <h3>Paid Ads &amp; Media Buying</h3>
+        <p>Ad campaigns that bring in orders: targeting, budget plan, ad setup and daily optimization based on the numbers.</p>
+        <ul><li>Campaign plan</li><li>Targeting</li><li>Optimization</li><li>Analytics</li></ul>
+      </article>
+      <article class="svc reveal" data-tilt>
+        <span class="num">/06</span>
         <div class="ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/></svg></div>
         <h3>Reporting &amp; Dashboards</h3>
         <p>Transaction and sales reporting you can actually read: CRMs in Google Sheets and live dashboards in Looker Studio.</p>
         <ul><li>Transaction reports</li><li>CRM</li><li>Looker Studio</li></ul>
       </article>
       <article class="svc reveal" data-tilt>
-        <span class="num">/05</span>
+        <span class="num">/07</span>
         <div class="ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></div>
         <h3>AI Implementation</h3>
         <p>Bring AI into your business the right way: pilot it, choose the tools that fit, and run local AI that keeps your data in-house.</p>
         <ul><li>AI piloting</li><li>Local AI</li><li>Tool selection</li></ul>
       </article>
       <article class="svc reveal" data-tilt>
-        <span class="num">/06</span>
+        <span class="num">/08</span>
         <div class="ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
         <h3>AI Automation</h3>
         <p>Let the repetitive work run itself: order confirmations, customer replies and data entry, connected across your tools.</p>
@@ -383,7 +397,7 @@ footer a:hover{color:var(--ink)}
   hero.addEventListener('mouseleave', () => { mouse.x = mouse.y = -9999; });
 
   /* ---------- rotating words ---------- */
-  const words = ['Shopify stores','websites','mobile apps','dashboards','AI automations'];
+  const words = ['Shopify stores','websites','mobile apps','ad campaigns','dashboards','AI automations'];
   const rot = document.getElementById('rotator'); let wi = 0;
   function showWord(){
     const w = words[wi++ % words.length];
@@ -393,7 +407,7 @@ footer a:hover{color:var(--ink)}
   showWord(); setInterval(showWord, 2600);
 
   /* ---------- marquee ---------- */
-  const tech = ['Shopify','HTML','CSS','JavaScript','iOS','Android','Google Sheets','Looker Studio','Odoo','n8n','Local AI','AI Automation'];
+  const tech = ['Shopify','Social Media','Paid Ads','HTML','CSS','JavaScript','iOS','Android','Google Sheets','Looker Studio','Odoo','n8n','Local AI','AI Automation'];
   const items = tech.map(t => `<span>${t}</span><span class="star">✦</span>`).join('');
   document.getElementById('track').innerHTML = items + items;
 
