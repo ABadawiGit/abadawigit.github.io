@@ -212,6 +212,19 @@ footer a:hover{color:var(--ink)}
 .proj.text p{color:var(--muted);margin:10px 0 0;line-height:1.6;font-size:15px}
 .sheet-cta{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;color:var(--muted);font-size:15px}
 
+.phone-card{grid-column:span 2;display:grid!important;grid-template-columns:auto 1fr;gap:28px;align-items:center;padding:26px}
+.phone{position:relative;width:220px;aspect-ratio:9/18.6;border-radius:34px;background:#000;border:2px solid #2A2F3A;padding:9px;box-shadow:0 30px 60px -20px rgba(61,224,208,.25),inset 0 0 0 1px #111;transform:rotate(-4deg);transition:transform .8s var(--ease)}
+.phone-card:hover .phone{transform:rotate(0) translateY(-6px)}
+.notch{position:absolute;top:13px;left:50%;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:#000;box-shadow:0 0 0 2px #111;z-index:3}
+.screens{position:relative;width:100%;height:100%;border-radius:26px;overflow:hidden;background:#0B0F0E}
+.screens img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:translateX(30px) scale(.98);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.screens img.on{opacity:1;transform:none}
+.screens img.off{opacity:0;transform:translateX(-30px) scale(.98)}
+.phone-info{display:flex;gap:16px;align-items:flex-start}
+.app-ico{width:64px;height:64px;border-radius:16px;flex:none}
+.phone-info b{font-family:Syne,sans-serif;font-size:24px;display:block}
+.phone-info small{display:block;color:var(--muted);font-size:15px;line-height:1.6;margin-top:8px;max-width:420px}
+@media (max-width:760px){.phone-card{grid-column:auto;grid-template-columns:1fr;justify-items:center;text-align:left}.phone{width:190px}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .reveal{opacity:1;transform:none}
@@ -570,7 +583,8 @@ footer a:hover{color:var(--ink)}
       {img:A+'midos-eg.png',url:'https://www.midos-eg.com',name:"MIDO's For Distribution",sub:'Custom company website for a distributor of premium brands'},
       {img:A+'govpilot.png',name:'Gov-Pilot',sub:'Web platforms for US government institutions'},
       {img:A+'tribalmixes.png',url:'https://www.tribalmixes.com',name:'TribalMixes',sub:'Website for live DJ sets and recordings'}]},
-    mobile:{t:'Mobile Apps',d:'iOS and Android apps that let customers browse, order and come back.',p:[
+    mobile:{t:'Mobile Apps',d:'Native Android apps and store apps for iOS and Android, designed, built and tested on real devices.',p:[
+      {phone:true,icon:A+'kilomate/icon.png',shots:[A+'kilomate/screen-1.jpg',A+'kilomate/screen-2.jpg',A+'kilomate/screen-3.jpg',A+'kilomate/screen-4.jpg'],name:'KiloMate: Car Companion',sub:'Android app for drivers: live dashboard and navigation, trip log, fuel and maintenance costs, 15 themes, English and Arabic.'},
       {img:A+'mol-shop.png',url:'https://www.mol-shop.com',name:'The Market apps',sub:'iOS and Android shopping apps linked to the store'}]},
     social:{t:'Social Media Management',d:'Brand pages run on a clear plan: what to post, when, and what the numbers say.',p:[
       {text:true,url:'https://www.facebook.com/llunarsilver',name:'Lunar Silver Accessories',sub:'Facebook page: content plan, scheduling and page growth'},
@@ -592,7 +606,7 @@ footer a:hover{color:var(--ink)}
   };
   const modal=document.getElementById('modal'), mP=document.getElementById('mProjects');
   const arrow='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-  let lastFocus=null;
+  let lastFocus=null, phoneTimer=0;
   function openWork(k, num){
     const w=WORK[k]; if(!w) return; lastFocus=document.activeElement;
     document.getElementById('mKick').textContent=num+' / Selected work';
@@ -601,14 +615,18 @@ footer a:hover{color:var(--ink)}
     mP.innerHTML=w.p.map((p,i)=>{
       const tag=p.url?`a href="${p.url}" target="_blank" rel="noopener"`:(p.href?`a href="${p.href}" data-close`:'div');
       const end=tag.startsWith('a')?'a':'div', delay=`style="transition-delay:${200+i*110}ms"`;
+      if(p.phone) return `<div class="proj phone-card" ${delay}><div class="phone"><div class="notch"></div><div class="screens">${p.shots.map((u,j)=>`<img src="${u}" alt="${p.name} screen ${j+1}" class="${j===0?'on':''}" loading="lazy">`).join('')}</div></div><div class="phone-info"><img class="app-ico" src="${p.icon}" alt=""><div><b>${p.name}</b><small>${p.sub}</small></div></div></div>`;
       if(p.text) return `<${tag} class="proj text" ${delay}><b>${p.name}</b><p>${p.sub}</p>${p.url?`<span class="visit">Visit page ${arrow}</span>`:''}</${end}>`;
       const host=p.url?p.url.replace(/^https?:\/\//,''):p.name.toLowerCase();
       return `<${tag} class="proj" ${delay} data-hover><div class="frame"><div class="bar"><i></i><i></i><i></i><span>${host}</span></div><div class="shot"><img src="${p.img}" alt="${p.name} screenshot" loading="lazy"></div></div><div class="proj-body"><div><b>${p.name}</b><small>${p.sub}</small></div>${p.url?`<span class="go">${arrow}</span>`:''}</div></${end}>`;
     }).join('');
     modal.classList.add('open'); document.body.style.overflow='hidden';
+    clearInterval(phoneTimer);
+    const scr=mP.querySelector('.screens');
+    if(scr){ let n=0; const im=[...scr.children]; phoneTimer=setInterval(()=>{ im[n].classList.remove('on'); im[n].classList.add('off'); const prev=im[n]; setTimeout(()=>prev.classList.remove('off'),700); n=(n+1)%im.length; im[n].classList.add('on'); },2400); }
     setTimeout(()=>modal.querySelector('.x').focus(),50);
   }
-  function closeWork(){ modal.classList.remove('open'); document.body.style.overflow=''; if(lastFocus) lastFocus.focus(); }
+  function closeWork(){ clearInterval(phoneTimer); modal.classList.remove('open'); document.body.style.overflow=''; if(lastFocus) lastFocus.focus(); }
   document.querySelectorAll('[data-work]').forEach(c=>c.addEventListener('click',()=>openWork(c.dataset.work,c.querySelector('.num').textContent)));
   modal.addEventListener('click',e=>{ if(e.target.closest('[data-close]')) closeWork(); });
   addEventListener('keydown',e=>{ if(e.key==='Escape'&&modal.classList.contains('open')) closeWork(); });
