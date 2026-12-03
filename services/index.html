@@ -463,13 +463,21 @@ footer a:hover{color:var(--ink)}
   const meas = document.createElement('span');
   meas.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;left:-9999px;top:0';
   rot.parentNode.appendChild(meas);
+  const h1 = document.querySelector('h1'), staticLines = [...h1.querySelectorAll('.line > span:not(.rotator)')];
+  function fitH1(){
+    h1.style.fontSize = '';
+    const avail = document.querySelector('.hero-inner').clientWidth;
+    const widest = Math.max(...staticLines.map(sp => sp.scrollWidth));
+    if (widest > avail) h1.style.fontSize = (parseFloat(getComputedStyle(h1).fontSize) * avail / widest * 0.98) + 'px';
+  }
   function fit(w){
+    fitH1();
     rot.style.fontSize = '';
     const fs = parseFloat(getComputedStyle(rot).fontSize);
     meas.style.font = getComputedStyle(rot).font; meas.style.letterSpacing = getComputedStyle(rot).letterSpacing;
     meas.textContent = w + '\u00a0\u00a0';
     const avail = document.querySelector('.hero-inner').clientWidth;
-    const k = Math.min(1, avail / meas.offsetWidth);
+    const k = Math.min(1, avail * 0.98 / meas.offsetWidth);
     if (k < 1) rot.style.fontSize = (fs * k) + 'px';
   }
   function showWord(){
