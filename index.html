@@ -205,6 +205,72 @@ footer a:hover{color:var(--ink)}
 .sheet .foot b{font-family:Syne,sans-serif;font-size:22px}
 .sheet .foot small{display:block;color:var(--muted)}
 
+/* work modal */
+.svc[data-work]{cursor:pointer}
+.work-btn{margin-top:18px;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;background:none;border:0;padding:6px 0;color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer;border-bottom:1px solid var(--line);transition:gap .3s var(--ease),color .3s,border-color .3s}
+.svc:hover .work-btn{gap:14px;color:var(--hot);border-color:var(--hot)}
+.wmodal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;visibility:hidden;pointer-events:none}
+.wmodal.open{visibility:visible;pointer-events:auto}
+.wmodal .scrim{position:absolute;inset:0;background:rgba(4,5,8,.72);backdrop-filter:blur(10px);opacity:0;transition:opacity .45s var(--ease)}
+.wmodal.open .scrim{opacity:1}
+.wmodal .sheet{position:relative;width:min(1080px,100%);max-height:88vh;overflow:auto;background:var(--bg2);border:1px solid var(--line);border-radius:28px;padding:clamp(24px,4vw,44px);clip-path:inset(40% 20% 40% 20% round 28px);opacity:0;transition:clip-path .7s var(--ease),opacity .4s}
+.wmodal.open .sheet{clip-path:inset(0 0 0 0 round 28px);opacity:1}
+.wmodal .sheet-head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
+.wmodal .sheet h3{font-family:Syne,sans-serif;font-weight:800;font-size:clamp(30px,4vw,52px);letter-spacing:-.03em;margin:10px 0 0;line-height:1}
+.wmodal .sheet .desc{color:var(--muted);font-size:17px;line-height:1.6;max-width:640px;margin:16px 0 0}
+.x{flex:none;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:transform .4s var(--ease),border-color .3s}
+.x:hover{transform:rotate(90deg);border-color:var(--hot)}
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:34px}
+.proj{display:block;border-radius:18px;background:var(--card);border:1px solid var(--line);overflow:hidden;opacity:0;transform:translateY(30px);transition:opacity .7s var(--ease),transform .7s var(--ease),border-color .3s}
+.wmodal.open .proj{opacity:1;transform:none}
+.proj:hover{border-color:var(--hot)}
+.frame{background:#0A0C10;border-bottom:1px solid var(--line)}
+.proj .bar{display:flex;align-items:center;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.proj .bar i{width:9px;height:9px;border-radius:50%;background:#2A2F3A}
+.proj .bar span{margin-left:8px;flex:1;font:12px "JetBrains Mono",monospace;color:var(--dim);background:#12151C;border-radius:6px;padding:4px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.proj .shot{aspect-ratio:16/10;overflow:hidden}
+.proj .shot img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform 1.2s var(--ease),object-position 2.4s var(--ease)}
+.proj:hover .proj .shot img{transform:scale(1.04);object-position:bottom}
+.proj-body{padding:18px 18px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.proj-body b{font-family:Syne,sans-serif;font-size:18px;font-weight:700;display:block}
+.proj-body small{color:var(--muted);font-size:13.5px}
+.proj-body .go{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);transition:background .3s,transform .4s var(--ease)}
+.proj:hover .go{background:var(--hot);transform:rotate(-45deg)}
+.proj:hover .go svg{stroke:#0A0A0A}
+.proj.text{padding:24px}
+.proj.text b{font-family:Syne,sans-serif;font-size:20px}
+.proj.text .visit{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-size:14px;font-weight:600;color:var(--hot)}
+.proj.text p{color:var(--muted);margin:10px 0 0;line-height:1.6;font-size:15px}
+.wmodal .sheet-cta{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;color:var(--muted);font-size:15px}
+
+.phone-card{grid-column:span 2;display:grid!important;grid-template-columns:auto 1fr;gap:28px;align-items:center;padding:26px}
+.phone{position:relative;width:220px;aspect-ratio:9/18.6;border-radius:34px;background:#000;border:2px solid #2A2F3A;padding:9px;box-shadow:0 30px 60px -20px rgba(61,224,208,.25),inset 0 0 0 1px #111;transform:rotate(-4deg);transition:transform .8s var(--ease)}
+.phone-card:hover .phone{transform:rotate(0) translateY(-6px)}
+.notch{position:absolute;top:13px;left:50%;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:#000;box-shadow:0 0 0 2px #111;z-index:3}
+.screens{position:relative;width:100%;height:100%;border-radius:26px;overflow:hidden;background:#0B0F0E}
+.screens img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:translateX(30px) scale(.98);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.screens img.on{opacity:1;transform:none}
+.screens img.off{opacity:0;transform:translateX(-30px) scale(.98)}
+.phone-info{display:flex;gap:16px;align-items:flex-start}
+.app-ico{width:64px;height:64px;border-radius:16px;flex:none}
+.phone-info b{font-family:Syne,sans-serif;font-size:24px;display:block}
+.phone-info small{display:block;color:var(--muted);font-size:15px;line-height:1.6;margin-top:8px;max-width:420px}
+@media (max-width:760px){.phone-card{grid-column:auto;grid-template-columns:1fr;justify-items:center;text-align:left}.phone{width:190px}}
+.phone-card{grid-column:span 2;display:grid!important;grid-template-columns:auto 1fr;gap:28px;align-items:center;padding:26px}
+.phone{position:relative;width:220px;aspect-ratio:9/18.6;border-radius:34px;background:#000;border:2px solid #2A2F3A;padding:9px;box-shadow:0 30px 60px -20px rgba(61,224,208,.25),inset 0 0 0 1px #111;transform:rotate(-4deg);transition:transform .8s var(--ease)}
+.phone-card:hover .phone{transform:rotate(0) translateY(-6px)}
+.notch{position:absolute;top:13px;left:50%;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:#000;box-shadow:0 0 0 2px #111;z-index:3}
+.screens{position:relative;width:100%;height:100%;border-radius:26px;overflow:hidden;background:#0B0F0E}
+.screens img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:translateX(30px) scale(.98);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.screens img.on{opacity:1;transform:none}
+.screens img.off{opacity:0;transform:translateX(-30px) scale(.98)}
+.phone-info{display:flex;gap:16px;align-items:flex-start}
+.app-ico{width:64px;height:64px;border-radius:16px;flex:none}
+.phone-info b{font-family:Syne,sans-serif;font-size:24px;display:block}
+.phone-info small{display:block;color:var(--muted);font-size:15px;line-height:1.6;margin-top:8px;max-width:420px}
+@media (max-width:760px){.phone-card{grid-column:auto;grid-template-columns:1fr;justify-items:center;text-align:left}.phone{width:190px}}
+
+.wmodal .x{flex:none}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .reveal{opacity:1;transform:none}
@@ -214,7 +280,7 @@ footer a:hover{color:var(--ink)}
 @media print{
   @page{margin:14mm}
   body{background:#fff;color:#111}
-  #field,.cursor,.cursor-dot,.progress,nav,.marquee,.hero-cta,.filters,.cta,.orbit,.ring,.modal,.toast,.proofs,footer .noprint,.hero::after{display:none!important}
+  #field,.cursor,.cursor-dot,.progress,nav,.marquee,.hero-cta,.filters,.cta,.orbit,.ring,.modal,.wmodal,.work-btn,.toast,.proofs,footer .noprint,.hero::after{display:none!important}
   *{animation:none!important;transition:none!important}
   .reveal,.lead,.role,.hero-cta,.portrait,h1 .line > span,h2 .w > span{opacity:1!important;transform:none!important}
   .hero{min-height:0;padding:0 0 18px}
@@ -395,12 +461,12 @@ footer a:hover{color:var(--ink)}
       <h2 class="split">What I bring.</h2>
     </div>
     <div class="grid">
-      <article class="svc reveal" data-tilt><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></div><h3>Shopify &amp; Store Ops</h3><p>Store setup and management, product listings, order workflow, multi-channel selling, mobile apps.</p></article>
-      <article class="svc reveal" data-tilt><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></div><h3>Media Buying</h3><p>Paid social campaigns, campaign planning and scheduling, SEO (on-page and backlinks).</p></article>
-      <article class="svc reveal" data-tilt><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/></svg></div><h3>Analytics &amp; Reporting</h3><p>Advanced Excel, Google Sheets CRM and reporting, Looker Studio, Google Analytics.</p></article>
-      <article class="svc reveal" data-tilt><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></div><h3>Automation</h3><p>Odoo ERP and n8n: automated order confirmation and AI customer support.</p></article>
-      <article class="svc reveal" data-tilt><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></div><h3>AI Implementation</h3><p>Local AI setups and AI-driven automation for customer support and order handling.</p></article>
-      <article class="svc reveal" data-tilt><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg></div><h3>Web &amp; Data</h3><p>SQL, Python, HTML, CSS, Google Workspace.</p></article>
+      <article class="svc reveal" data-tilt data-work="shopify"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></div><h3>Shopify &amp; Store Ops</h3><p>Store setup and management, product listings, order workflow, multi-channel selling, mobile apps.</p><button type="button" class="work-btn">See the work <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></article>
+      <article class="svc reveal" data-tilt data-work="media"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></div><h3>Media Buying</h3><p>Paid social campaigns, campaign planning and scheduling, SEO (on-page and backlinks).</p><button type="button" class="work-btn">See the work <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></article>
+      <article class="svc reveal" data-tilt data-work="reporting"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/></svg></div><h3>Analytics &amp; Reporting</h3><p>Advanced Excel, Google Sheets CRM and reporting, Looker Studio, Google Analytics.</p><button type="button" class="work-btn">See the work <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></article>
+      <article class="svc reveal" data-tilt data-work="automation"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></div><h3>Automation</h3><p>Odoo ERP and n8n: automated order confirmation and AI customer support.</p><button type="button" class="work-btn">See the work <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></article>
+      <article class="svc reveal" data-tilt data-work="ai"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></div><h3>AI Implementation</h3><p>Local AI setups and AI-driven automation for customer support and order handling.</p><button type="button" class="work-btn">See the work <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></article>
+      <article class="svc reveal" data-tilt data-work="web"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg></div><h3>Web &amp; Data</h3><p>SQL, Python, HTML, CSS, Google Workspace.</p><button type="button" class="work-btn">See the work <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></article>
     </div>
   </div>
 </section>
@@ -433,6 +499,18 @@ footer a:hover{color:var(--ink)}
     <div class="foot"><div><b id="mName"></b><small id="mSub"></small></div><a class="pill hot" id="mGo" href="#" target="_blank" rel="noopener" data-hover>Visit live site ↗</a></div>
   </div>
 </div>
+<div class="wmodal" id="wmodal" role="dialog" aria-modal="true" aria-labelledby="wTitle">
+  <div class="scrim" data-close></div>
+  <div class="sheet">
+    <div class="sheet-head">
+      <div><span class="kicker" id="wKick"></span><h3 id="wTitle"></h3><p class="desc" id="wDesc"></p></div>
+      <button type="button" class="x" data-close aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="projects" id="wProjects"></div>
+    <div class="sheet-cta"><span>Want to hear more about this work?</span><a class="pill hot" href="https://wa.me/201008229777" target="_blank" rel="noopener" data-hover>Message me on WhatsApp</a></div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status">Email copied</div>
 
 <script>
@@ -525,11 +603,15 @@ footer a:hover{color:var(--ink)}
 
   /* filters */
   const cards = [...document.querySelectorAll('.role-card')];
-  cards.forEach(c => c.style.maxHeight = c.scrollHeight + 80 + 'px');
   document.querySelectorAll('.chip').forEach(ch => ch.addEventListener('click', () => {
     document.querySelectorAll('.chip').forEach(o => o.setAttribute('aria-pressed', o===ch));
     const f = ch.dataset.f;
-    cards.forEach(c => { c.style.maxHeight = c.scrollHeight + 80 + 'px'; c.classList.toggle('hidden', f!=='all' && !c.dataset.cat.split(' ').includes(f)); });
+    cards.forEach(c => {
+      const hide = f!=='all' && !c.dataset.cat.split(' ').includes(f);
+      if (hide === c.classList.contains('hidden')) return;
+      if (hide){ c.style.maxHeight = c.scrollHeight + 'px'; requestAnimationFrame(() => requestAnimationFrame(() => c.classList.add('hidden'))); }
+      else { c.classList.remove('hidden'); c.style.maxHeight = c.scrollHeight + 'px'; setTimeout(() => { if (!c.classList.contains('hidden')) c.style.maxHeight = ''; }, 650); }
+    });
     setTimeout(rail, 650);
   }));
 
@@ -570,6 +652,59 @@ footer a:hover{color:var(--ink)}
   });
   document.getElementById('printBtn').addEventListener('click', () => print());
   addEventListener('beforeprint', () => cards.forEach(c => c.classList.remove('hidden')));
+
+  /* ---------- work modal ---------- */
+  const A = 'assets/';
+  const WORK = {
+    shopify:{t:'Shopify & Store Ops',d:'Online stores and shopping apps I set up and ran day to day.',p:[
+      {img:A+'mol-shop.png',url:'https://www.mol-shop.com',name:'The Market',sub:'Shopify store with its own iOS and Android apps'},
+      {phone:true,icon:A+'kilomate/icon.png',shots:[A+'kilomate/screen-1.jpg',A+'kilomate/screen-2.jpg',A+'kilomate/screen-3.jpg',A+'kilomate/screen-4.jpg'],name:'KiloMate: Car Companion',sub:'Android app I built: live dashboard and navigation, trip log, fuel and maintenance costs, 15 themes, English and Arabic.'}]},
+    media:{t:'Media Buying',d:'Paid social campaigns planned, scheduled and optimized for retail brands.',p:[
+      {text:true,url:'https://www.facebook.com/llunarsilver',name:'Lunar Silver Accessories',sub:'Ad planning, setup, scheduling and optimization'},
+      {text:true,url:'https://www.facebook.com/themarketol',name:'The Market',sub:'Paid social campaigns for premium food and beverage brands'},
+      {text:true,name:'Equal Fashion Wear',sub:'Ad planning, setup, scheduling and optimization'}]},
+    reporting:{t:'Analytics & Reporting',d:'Sales and transaction reporting in Google Sheets and Looker Studio. Client dashboards are private, so here is a live example instead.',p:[
+      {text:true,url:'services/#work',name:'Example sales dashboard',sub:'Animated demo of the kind of report I build'},
+      {text:true,name:'CRM in Google Sheets',sub:'Customer records and online reporting in one shared sheet at Mido\'s'},
+      {text:true,name:'Looker Studio dashboards',sub:'Sales reports shared between the sales and finance teams'}]},
+    automation:{t:'Automation',d:'Odoo ERP and n8n workflows that confirm orders and answer customers on their own.',p:[
+      {text:true,url:'services/#work',name:'Order confirmation flow',sub:'Live animated example: order in, customer confirmed, CRM updated'},
+      {text:true,name:'Facebook auto-replies',sub:'AI shares product info and prices until a human agent steps in'}]},
+    ai:{t:'AI Implementation',d:'Practical AI for real work, including local AI that keeps data in-house.',p:[
+      {text:true,url:'services/',name:'AI services',sub:'Piloting, local AI setup and automation for businesses'},
+      {text:true,name:'AI customer support',sub:'Automated replies and order handling at Mido\'s'}]},
+    web:{t:'Web & Data',d:'Websites and web platforms I built and launched.',p:[
+      {img:A+'midos-eg.png',url:'https://www.midos-eg.com',name:"MIDO's For Distribution",sub:'Custom company website'},
+      {img:A+'govpilot.png',name:'Gov-Pilot',sub:'Web platforms for US government institutions'},
+      {img:A+'tribalmixes.png',url:'https://www.tribalmixes.com',name:'TribalMixes',sub:'Website for live DJ sets and recordings'}]}
+  };
+  const wm=document.getElementById('wmodal'), mP=document.getElementById('wProjects');
+  const arrow='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  let wLast=null, phoneTimer=0;
+  function openWork(k, num){
+    const w=WORK[k]; if(!w) return; wLast=document.activeElement;
+    document.getElementById('wKick').textContent=num+' / Selected work';
+    document.getElementById('wTitle').textContent=w.t;
+    document.getElementById('wDesc').textContent=w.d;
+    mP.innerHTML=w.p.map((p,i)=>{
+      const tag=p.url?`a href="${p.url}" target="_blank" rel="noopener"`:(p.href?`a href="${p.href}" data-close`:'div');
+      const end=tag.startsWith('a')?'a':'div', delay=`style="transition-delay:${200+i*110}ms"`;
+      if(p.phone) return `<div class="proj phone-card" ${delay}><div class="phone"><div class="notch"></div><div class="screens">${p.shots.map((u,j)=>`<img src="${u}" alt="${p.name} screen ${j+1}" class="${j===0?'on':''}" loading="lazy">`).join('')}</div></div><div class="phone-info"><img class="app-ico" src="${p.icon}" alt=""><div><b>${p.name}</b><small>${p.sub}</small></div></div></div>`;
+      if(p.text) return `<${tag} class="proj text" ${delay}><b>${p.name}</b><p>${p.sub}</p>${p.url?`<span class="visit">Visit page ${arrow}</span>`:''}</${end}>`;
+      const host=p.url?p.url.replace(/^https?:\/\//,''):p.name.toLowerCase();
+      return `<${tag} class="proj" ${delay} data-hover><div class="frame"><div class="bar"><i></i><i></i><i></i><span>${host}</span></div><div class="shot"><img src="${p.img}" alt="${p.name} screenshot" loading="lazy"></div></div><div class="proj-body"><div><b>${p.name}</b><small>${p.sub}</small></div>${p.url?`<span class="go">${arrow}</span>`:''}</div></${end}>`;
+    }).join('');
+    wm.classList.add('open'); document.body.style.overflow='hidden';
+    clearInterval(phoneTimer);
+    const scr=mP.querySelector('.screens');
+    if(scr){ let n=0; const im=[...scr.children]; phoneTimer=setInterval(()=>{ im[n].classList.remove('on'); im[n].classList.add('off'); const prev=im[n]; setTimeout(()=>prev.classList.remove('off'),700); n=(n+1)%im.length; im[n].classList.add('on'); },2400); }
+    setTimeout(()=>wm.querySelector('.x').focus(),50);
+  }
+  function closeWork(){ clearInterval(phoneTimer); wm.classList.remove('open'); document.body.style.overflow=''; if(wLast) wLast.focus(); }
+  document.querySelectorAll('[data-work]').forEach(c=>c.addEventListener('click',()=>openWork(c.dataset.work,'02')));
+  wm.addEventListener('click',e=>{ if(e.target.closest('[data-close]')) closeWork(); });
+  addEventListener('keydown',e=>{ if(e.key==='Escape'&&wm.classList.contains('open')) closeWork(); });
+
 
   /* cursor, magnet, nav, progress */
   const curEl = document.getElementById('cursor'), dot = document.getElementById('cursorDot');
