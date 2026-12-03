@@ -59,7 +59,7 @@ h1 .line > span{display:inline-block;transform:translateY(110%);animation:up 1.1
 h1 .line:nth-child(2) > span{animation-delay:.12s}
 h1 .line:nth-child(3) > span{animation-delay:.24s}
 @keyframes up{to{transform:none}}
-.rotator{display:inline-flex!important;flex-wrap:nowrap;white-space:nowrap;position:relative;color:var(--hot);min-width:2ch}
+.rotator{transition:font-size .35s var(--ease);display:inline-flex!important;flex-wrap:nowrap;white-space:nowrap;position:relative;color:var(--hot);min-width:2ch}
 .rotator .ch{display:inline-block;transform-origin:50% 100%;animation:flip .55s var(--ease) both}
 @keyframes flip{from{opacity:0;transform:translateY(.5em) rotateX(-80deg);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
 .rotator .caret{display:inline-block;width:.08em;background:var(--hot);margin-left:.06em;animation:blink 1s steps(1) infinite}
@@ -460,12 +460,27 @@ footer a:hover{color:var(--ink)}
   /* ---------- rotating words ---------- */
   const words = ['Shopify stores','websites','mobile apps','ad campaigns','dashboards','AI automations'];
   const rot = document.getElementById('rotator'); let wi = 0;
+  const meas = document.createElement('span');
+  meas.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;left:-9999px;top:0';
+  rot.parentNode.appendChild(meas);
+  function fit(w){
+    rot.style.fontSize = '';
+    const fs = parseFloat(getComputedStyle(rot).fontSize);
+    meas.style.font = getComputedStyle(rot).font; meas.style.letterSpacing = getComputedStyle(rot).letterSpacing;
+    meas.textContent = w + '\u00a0\u00a0';
+    const avail = document.querySelector('.hero-inner').clientWidth;
+    const k = Math.min(1, avail / meas.offsetWidth);
+    if (k < 1) rot.style.fontSize = (fs * k) + 'px';
+  }
   function showWord(){
     const w = words[wi++ % words.length];
+    fit(w);
     rot.setAttribute('aria-label', w);
     rot.innerHTML = [...w].map((c,i) => `<span class="ch" aria-hidden="true" style="animation-delay:${i*35}ms">${c === ' ' ? '&nbsp;' : c}</span>`).join('') + '<span class="caret" aria-hidden="true">&nbsp;</span>';
   }
   showWord(); setInterval(showWord, 2600);
+  addEventListener('resize', () => fit(rot.getAttribute('aria-label')||''));
+  if (document.fonts) document.fonts.ready.then(() => fit(rot.getAttribute('aria-label')||''));
 
   /* ---------- marquee ---------- */
   const tech = ['Shopify','Social Media','Paid Ads','HTML','CSS','JavaScript','iOS','Android','Google Sheets','Looker Studio','Odoo','n8n','Local AI','AI Automation'];
@@ -542,10 +557,9 @@ footer a:hover{color:var(--ink)}
   const A = '../assets/';
   const WORK = {
     shopify:{t:'Shopify Stores',d:'Online stores I built and run on Shopify, from an empty account to taking real orders.',p:[
-      {img:A+'lunar.png',url:'https://lunar-store0.myshopify.com',name:'Lunar Silver Accessories',sub:'Shopify store for a silver jewelry brand'},
       {img:A+'mol-shop.png',url:'https://www.mol-shop.com',name:'The Market',sub:'Shopify store with its own iOS and Android apps'}]},
     web:{t:'Custom Websites',d:'Company websites and web platforms, coded and launched end to end.',p:[
-      {img:A+'midos-eg.png',url:'https://www.midos-eg.com',name:"MIDO's For Distribution",sub:'Company website for a distributor of premium brands'},
+      {img:A+'midos-eg.png',url:'https://www.midos-eg.com',name:"MIDO's For Distribution",sub:'Custom company website for a distributor of premium brands'},
       {img:A+'govpilot.png',name:'Gov-Pilot',sub:'Web platforms for US government institutions'},
       {img:A+'tribalmixes.png',url:'https://www.tribalmixes.com',name:'TribalMixes',sub:'Website for live DJ sets and recordings'}]},
     mobile:{t:'Mobile Apps',d:'iOS and Android apps that let customers browse, order and come back.',p:[
