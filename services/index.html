@@ -227,6 +227,40 @@ footer a:hover{color:var(--ink)}
 .phone-info small{display:block;color:var(--muted);font-size:15px;line-height:1.6;margin-top:8px;max-width:420px}
 @media (max-width:760px){.phone-card{grid-column:auto;grid-template-columns:1fr;justify-items:center;text-align:left}.phone{width:190px}}
 
+
+/* sample ads report deck */
+.rp{position:relative;max-width:900px;margin:0 auto}
+.rp-stage{position:relative;display:grid;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(520px circle at 88% 12%,rgba(255,107,61,.14),transparent 55%),radial-gradient(460px circle at 6% 100%,rgba(139,124,255,.12),transparent 55%),#0B0D12}
+.rp-s{grid-area:1/1;padding:clamp(18px,3.4vw,32px);display:flex;flex-direction:column;opacity:0;transform:translateX(40px);transition:opacity .6s var(--ease),transform .7s var(--ease);pointer-events:none}
+.rp-s.on{opacity:1;transform:none;pointer-events:auto}
+.rp-s.past{transform:translateX(-40px)}
+.rp-k{font:11px "JetBrains Mono",monospace;color:var(--hot);letter-spacing:.08em;text-transform:uppercase}
+.rp-h{font-family:Syne,sans-serif;font-weight:800;font-size:clamp(18px,3.1vw,32px);line-height:1.02;letter-spacing:-.03em;margin:8px 0 0}
+.rp-h em{font-style:normal;color:var(--hot)}
+.rp-row{display:grid;gap:10px;margin-top:18px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))!important}
+.rp-c{background:#11141B;border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.rp-c small{display:block;color:var(--dim);font:10.5px "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.05em}
+.rp-c b{display:block;font-family:Syne,sans-serif;font-size:clamp(14px,2vw,22px);margin-top:4px;white-space:nowrap}
+.rp-c i{font-style:normal;font-size:11px;color:var(--cool)}
+.rp-s .x1{opacity:0;transform:translateY(12px);transition:all .6s var(--ease);transition-delay:calc(var(--d,0)*90ms + 250ms)}
+.rp-s.on .x1{opacity:1;transform:none}
+.rp-bars{display:flex;align-items:flex-end;gap:6px;height:90px}
+.rp-bars i{flex:1;border-radius:4px 4px 2px 2px;background:linear-gradient(var(--hot),#7A2E15);transform:scaleY(0);transform-origin:bottom;transition:transform .9s var(--ease)}
+.rp-s.on .rp-bars i{transform:scaleY(1)}
+.rp-list{display:grid;gap:8px;margin-top:18px}
+.rp-list div{display:block;background:#11141B;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:clamp(12px,1.5vw,14px);color:var(--muted)}
+.rp-list span{font:600 11px "JetBrains Mono",monospace;color:var(--hot);margin-right:10px}
+.rp-list b{margin-right:6px}
+.rp-list b{color:var(--ink);font-weight:600}
+.rp-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
+.rp-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.rp-tabs button{border:1px solid var(--line);background:#11141B;color:var(--muted);border-radius:999px;min-height:36px;padding:0 14px;font-size:12.5px;cursor:pointer;transition:all .3s var(--ease)}
+.rp-tabs button[aria-pressed="true"]{background:var(--ink);color:#0A0A0A;border-color:var(--ink)}
+.rp-time{flex:1;min-width:80px;max-width:180px;height:3px;border-radius:2px;background:#1F2430;overflow:hidden}
+.rp-time i{display:block;height:100%;width:0;background:var(--hot)}
+.rp-time i.run{animation:rpRun 4.5s linear forwards}
+@keyframes rpRun{to{width:100%}}
+.rp-note{margin-top:10px;font-size:12.5px;color:var(--dim)}
 /* ===== live demo templates ===== */
 .proj.demo{grid-column:1/-1;padding:0;opacity:0;transform:translateY(30px)}
 .demo-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line)}
@@ -697,6 +731,51 @@ footer a:hover{color:var(--ink)}
   /* ---------- live demo templates ---------- */
   const D = (ms) => `animation-delay:${ms}ms`;
   const DEMOS = {
+    adsreport: () => {
+      const T = ['Campaign plan','Weekly report','Monthly review'];
+      return `<div class="rp" data-rp>
+      <div class="rp-stage">
+        <div class="rp-s on">
+          <span class="rp-k x1">Sample Brand · Campaign plan</span>
+          <div class="rp-h x1" style="--d:1">Launch plan for the <em>new collection</em></div>
+          <div class="rp-row">
+            <div class="rp-c x1" style="--d:2"><small>Objective</small><b>Sales</b><i>orders, not likes</i></div>
+            <div class="rp-c x1" style="--d:3"><small>Audience</small><b>25–34</b><i>main city, interests</i></div>
+            <div class="rp-c x1" style="--d:4"><small>Budget</small><b>EGP X / day</b><i>scaled step by step</i></div>
+            <div class="rp-c x1" style="--d:5"><small>KPI</small><b>Cost / order</b><i>tracked daily</i></div>
+          </div>
+          <div class="rp-list">
+            <div class="x1" style="--d:6"><span>WEEK 1</span><b>Test</b> 3 ad angles on a small budget</div>
+            <div class="x1" style="--d:7"><span>WEEK 2</span><b>Optimize</b> keep the winner, cut the rest</div>
+            <div class="x1" style="--d:8"><span>WEEK 3–4</span><b>Scale</b> raise budget on what brings orders</div>
+          </div>
+        </div>
+        <div class="rp-s">
+          <span class="rp-k x1">Sample Brand · Weekly report</span>
+          <div class="rp-h x1" style="--d:1">Week 2: <em>what moved</em></div>
+          <div class="rp-row">
+            <div class="rp-c x1" style="--d:2"><small>Reach</small><b>48.2K</b><i>▲ vs week 1</i></div>
+            <div class="rp-c x1" style="--d:3"><small>Clicks</small><b>1,930</b><i>CTR 4.0%</i></div>
+            <div class="rp-c x1" style="--d:4"><small>Orders</small><b>64</b><i>from ads</i></div>
+            <div class="rp-c x1" style="--d:5"><small>Cost / order</small><b>EGP 58</b><i>▼ vs week 1</i></div>
+          </div>
+          <div class="rp-bars x1" style="--d:6;margin-top:18px">${[38,46,41,58,63,72,80].map((h,i)=>`<i style="height:${h}%;transition-delay:${450+i*70}ms"></i>`).join('')}</div>
+        </div>
+        <div class="rp-s">
+          <span class="rp-k x1">Sample Brand · Monthly review</span>
+          <div class="rp-h x1" style="--d:1">Next month: <em>what we change</em></div>
+          <div class="rp-list">
+            <div class="x1" style="--d:2"><span>01</span><b>Scale the winner</b> raise budget on the best ad gradually</div>
+            <div class="x1" style="--d:3"><span>02</span><b>Pause the weakest</b> stop ads above the target cost per order</div>
+            <div class="x1" style="--d:4"><span>03</span><b>Test new creative</b> 2 new angles against the current best</div>
+            <div class="x1" style="--d:5"><span>04</span><b>Fix the funnel</b> faster replies to messages, clearer offer</div>
+          </div>
+        </div>
+      </div>
+      <div class="rp-nav"><div class="rp-tabs">${T.map((t,i)=>`<button type="button" aria-pressed="${i===0}" data-i="${i}">${t}</button>`).join('')}</div><div class="rp-time"><i class="run"></i></div></div>
+      <p class="rp-note">Fictional brand and numbers. This shows the format of the plans and reports clients receive.</p>
+      </div>`;
+    },
     looker: () => {
       const bars = [['Coffee',78],['Water',64],['Ice cream',92],['Snacks',46],['Seafood',58],['Other',30]];
       return `<div class="lk">
@@ -785,6 +864,7 @@ footer a:hover{color:var(--ink)}
       {text:true,url:'https://www.facebook.com/llunarsilver',name:'Lunar Silver Accessories',sub:'Facebook page: content plan, scheduling and page growth'},
       {text:true,url:'https://www.facebook.com/themarketol',name:'The Market',sub:'Facebook page for an online store of premium brands'}]},
     ads:{t:'Paid Ads & Media Buying',d:'Campaigns planned, launched and optimized every day to bring in orders.',p:[
+      {demo:'adsreport',name:'What you get: plans and reports',sub:'A campaign plan before launch, a weekly report, and a monthly review with next steps'},
       {text:true,url:'https://www.facebook.com/llunarsilver',name:'Lunar Silver Accessories',sub:'Ad planning, setup, scheduling and optimization'},
       {text:true,url:'https://www.facebook.com/themarketol',name:'The Market',sub:'Paid social campaigns for premium food and beverage brands'}]},
     reporting:{t:'Reporting & Dashboards',d:'Client dashboards are private, so these are templates of what I build, with sample data.',p:[
@@ -799,7 +879,7 @@ footer a:hover{color:var(--ink)}
   };
   const modal=document.getElementById('modal'), mP=document.getElementById('mProjects');
   const arrow='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-  let lastFocus=null, phoneTimer=0;
+  let lastFocus=null, phoneTimer=0, rpTimer=0;
   function openWork(k, num){
     const w=WORK[k]; if(!w) return; lastFocus=document.activeElement;
     document.getElementById('mKick').textContent=num+' / Selected work';
@@ -815,12 +895,17 @@ footer a:hover{color:var(--ink)}
       return `<${tag} class="proj" ${delay} data-hover><div class="frame"><div class="bar"><i></i><i></i><i></i><span>${host}</span></div><div class="shot"><img src="${p.img}" alt="${p.name} screenshot" loading="lazy"></div></div><div class="proj-body"><div><b>${p.name}</b><small>${p.sub}</small></div>${p.url?`<span class="go">${arrow}</span>`:''}</div></${end}>`;
     }).join('');
     modal.classList.add('open'); document.body.style.overflow='hidden';
-    clearInterval(phoneTimer);
+    clearInterval(phoneTimer); clearInterval(rpTimer);
+    const rp=mP.querySelector('[data-rp]');
+    if(rp){ const sl=[...rp.querySelectorAll('.rp-s')], tb=[...rp.querySelectorAll('.rp-tabs button')], bar=rp.querySelector('.rp-time i'); let k=0;
+      const show=n=>{ k=n; sl.forEach((x,j)=>{x.classList.toggle('on',j===n);x.classList.toggle('past',j<n);}); tb.forEach((b,j)=>b.setAttribute('aria-pressed',j===n)); bar.classList.remove('run'); void bar.offsetWidth; bar.classList.add('run'); };
+      tb.forEach((b,j)=>b.addEventListener('click',()=>{ show(j); clearInterval(rpTimer); rpTimer=setInterval(()=>show((k+1)%sl.length),4500); }));
+      rpTimer=setInterval(()=>show((k+1)%sl.length),4500); }
     const scr=mP.querySelector('.screens');
     if(scr){ let n=0; const im=[...scr.children]; phoneTimer=setInterval(()=>{ im[n].classList.remove('on'); im[n].classList.add('off'); const prev=im[n]; setTimeout(()=>prev.classList.remove('off'),700); n=(n+1)%im.length; im[n].classList.add('on'); },2400); }
     setTimeout(()=>modal.querySelector('.x').focus(),50);
   }
-  function closeWork(){ clearInterval(phoneTimer); modal.classList.remove('open'); document.body.style.overflow=''; if(lastFocus) lastFocus.focus(); }
+  function closeWork(){ clearInterval(phoneTimer); clearInterval(rpTimer); modal.classList.remove('open'); document.body.style.overflow=''; if(lastFocus) lastFocus.focus(); }
   document.querySelectorAll('[data-work]').forEach(c=>c.addEventListener('click',()=>openWork(c.dataset.work,c.querySelector('.num').textContent)));
   modal.addEventListener('click',e=>{ if(e.target.closest('[data-close]')) closeWork(); });
   addEventListener('keydown',e=>{ if(e.key==='Escape'&&modal.classList.contains('open')) closeWork(); });
