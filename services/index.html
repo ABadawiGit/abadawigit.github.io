@@ -7,7 +7,7 @@
 <meta name="description" content="Freelance services: Shopify stores, custom websites, mobile apps, reporting dashboards, and AI implementation and automation.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;600;700;800&family=Syne:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#07080B; --bg2:#0D0F14; --card:#11141B; --line:#1F2430;
@@ -228,39 +228,115 @@ footer a:hover{color:var(--ink)}
 @media (max-width:760px){.phone-card{grid-column:auto;grid-template-columns:1fr;justify-items:center;text-align:left}.phone{width:190px}}
 
 
-/* sample ads report deck */
-.rp{position:relative;max-width:900px;margin:0 auto}
-.rp-stage{position:relative;display:grid;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(520px circle at 88% 12%,rgba(255,107,61,.14),transparent 55%),radial-gradient(460px circle at 6% 100%,rgba(139,124,255,.12),transparent 55%),#0B0D12}
-.rp-s{grid-area:1/1;padding:clamp(18px,3.4vw,32px);display:flex;flex-direction:column;opacity:0;transform:translateX(40px);transition:opacity .6s var(--ease),transform .7s var(--ease);pointer-events:none}
-.rp-s.on{opacity:1;transform:none;pointer-events:auto}
-.rp-s.past{transform:translateX(-40px)}
-.rp-k{font:11px "JetBrains Mono",monospace;color:var(--hot);letter-spacing:.08em;text-transform:uppercase}
-.rp-h{font-family:Syne,sans-serif;font-weight:800;font-size:clamp(18px,3.1vw,32px);line-height:1.02;letter-spacing:-.03em;margin:8px 0 0}
-.rp-h em{font-style:normal;color:var(--hot)}
-.rp-row{display:grid;gap:10px;margin-top:18px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))!important}
-.rp-c{background:#11141B;border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
-.rp-c small{display:block;color:var(--dim);font:10.5px "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.05em}
-.rp-c b{display:block;font-family:Syne,sans-serif;font-size:clamp(14px,2vw,22px);margin-top:4px;white-space:nowrap}
-.rp-c i{font-style:normal;font-size:11px;color:var(--cool)}
-.rp-s .x1{opacity:0;transform:translateY(12px);transition:all .6s var(--ease);transition-delay:calc(var(--d,0)*90ms + 250ms)}
-.rp-s.on .x1{opacity:1;transform:none}
-.rp-bars{display:flex;align-items:flex-end;gap:6px;height:90px}
-.rp-bars i{flex:1;border-radius:4px 4px 2px 2px;background:linear-gradient(var(--hot),#7A2E15);transform:scaleY(0);transform-origin:bottom;transition:transform .9s var(--ease)}
-.rp-s.on .rp-bars i{transform:scaleY(1)}
-.rp-list{display:grid;gap:8px;margin-top:18px}
-.rp-list div{display:block;background:#11141B;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:clamp(12px,1.5vw,14px);color:var(--muted)}
-.rp-list span{font:600 11px "JetBrains Mono",monospace;color:var(--hot);margin-right:10px}
-.rp-list b{margin-right:6px}
-.rp-list b{color:var(--ink);font-weight:600}
-.rp-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
-.rp-tabs{display:flex;gap:6px;flex-wrap:wrap}
-.rp-tabs button{border:1px solid var(--line);background:#11141B;color:var(--muted);border-radius:999px;min-height:36px;padding:0 14px;font-size:12.5px;cursor:pointer;transition:all .3s var(--ease)}
-.rp-tabs button[aria-pressed="true"]{background:var(--ink);color:#0A0A0A;border-color:var(--ink)}
-.rp-time{flex:1;min-width:80px;max-width:180px;height:3px;border-radius:2px;background:#1F2430;overflow:hidden}
-.rp-time i{display:block;height:100%;width:0;background:var(--hot)}
-.rp-time i.run{animation:rpRun 4.5s linear forwards}
-@keyframes rpRun{to{width:100%}}
-.rp-note{margin-top:10px;font-size:12.5px;color:var(--dim)}
+/* ===== sample ad plan preview (moon style) ===== */
+.lp{--lbg:#0B0D14;--lbg2:#121521;--lcard:#161A28;--lline:#262C40;--lmoon:#F1EFE8;--lsilver:#C9D1DC;--lmute:#8C95A8;--lsoft:#AEB6C4;--lgold:#E6C878;--lgold2:#F6E3AE;--lgoldD:#B8963E;--le:cubic-bezier(.2,.8,.2,1);--lspring:cubic-bezier(.2,1.5,.4,1);
+  position:relative;border-radius:16px;overflow:hidden;background:var(--lbg);color:var(--lmoon);font-family:Inter,sans-serif;border:1px solid var(--lline)}
+.lp .ld{font-family:Alexandria,Syne,sans-serif}
+.lp-sky{position:absolute;inset:0;pointer-events:none;background:
+  radial-gradient(1px 1px at 12% 18%,#fff8 50%,transparent 51%),radial-gradient(1px 1px at 32% 72%,#fff6 50%,transparent 51%),radial-gradient(1.5px 1.5px at 58% 28%,#fff9 50%,transparent 51%),radial-gradient(1px 1px at 76% 64%,#fff5 50%,transparent 51%),radial-gradient(1px 1px at 88% 14%,#fff7 50%,transparent 51%),radial-gradient(1.5px 1.5px at 44% 90%,#fff5 50%,transparent 51%),radial-gradient(1px 1px at 6% 82%,#fff6 50%,transparent 51%),
+  radial-gradient(40% 45% at 18% 25%,rgba(230,200,120,.10),transparent 70%),radial-gradient(45% 50% at 88% 85%,rgba(120,140,190,.12),transparent 70%)}
+.lp-top{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:16px 22px 0}
+.lp-brand{display:flex;align-items:center;gap:10px;font:700 12px/1 Alexandria,sans-serif;letter-spacing:.32em;color:var(--lsilver)}
+.lp-brand i{width:16px;height:16px;border-radius:50%;box-shadow:inset -4px 2px 0 0 var(--lmoon);transform:rotate(-20deg)}
+.lp-count{font:12px Alexandria,sans-serif;color:var(--lmute);letter-spacing:.1em}
+.lp-count b{color:var(--lmoon)}
+.lp-prog{position:absolute;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--lgold),var(--lgold2));box-shadow:0 0 10px var(--lgold);transition:width .7s var(--le);z-index:4}
+.lp-stage{position:relative;z-index:2;display:grid}
+.lp-s{grid-area:1/1;padding:clamp(18px,3.4vw,40px) clamp(18px,4vw,46px) 26px;opacity:0;visibility:hidden;transform:translateX(40px) scale(.98);filter:blur(6px);transition:opacity .7s var(--le),transform .8s var(--le),filter .7s var(--le),visibility 0s .8s}
+.lp-s.past{transform:translateX(-40px) scale(.98)}
+.lp-s.act{opacity:1;visibility:visible;transform:none;filter:none;transition:opacity .7s var(--le),transform .8s var(--le),filter .7s var(--le),visibility 0s}
+.lp .eb{font:600 11px Alexandria,sans-serif;letter-spacing:.28em;color:var(--lgold);display:flex;align-items:center;gap:12px;text-transform:uppercase}
+.lp .eb::before{content:"";width:28px;height:1px;background:var(--lgold)}
+.lp h4{font-family:Alexandria,Syne,sans-serif;font-weight:700;font-size:clamp(22px,3.4vw,40px);line-height:1.12;margin:14px 0 0;letter-spacing:-.01em}
+.lp h4.big{font-size:clamp(28px,4.6vw,56px);font-weight:800}
+.lp .gold{color:var(--lgold)}
+.lp .shine{background:linear-gradient(100deg,var(--lsilver) 20%,#fff 40%,var(--lgold2) 50%,var(--lsilver) 70%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.lp .act .shine{animation:lpShine 3.2s var(--le) .5s both}
+@keyframes lpShine{from{background-position:120% 0}to{background-position:-30% 0}}
+.lp .rr{opacity:0;transform:translateY(22px)}
+.lp .act .rr{animation:lpRise .9s var(--le) both;animation-delay:calc(var(--i,0)*110ms + 200ms)}
+@keyframes lpRise{to{opacity:1;transform:none}}
+.lp .pp{opacity:0;transform:scale(.85)}
+.lp .act .pp{animation:lpPop .7s var(--lspring) both;animation-delay:calc(var(--i,0)*110ms + 250ms)}
+@keyframes lpPop{to{opacity:1;transform:none}}
+.lp .lead{color:var(--lsoft);font-size:clamp(14px,1.4vw,17px);line-height:1.7;max-width:560px;margin-top:14px}
+.lp .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.lp .pill{border:1px solid var(--lline);background:rgba(22,26,40,.7);border-radius:999px;padding:8px 14px;font-size:13px;color:var(--lsoft)}
+.lp .pill b{color:var(--lgold);font-weight:600}
+.lp .cover{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center}
+@media (max-width:700px){.lp .cover{grid-template-columns:1fr}.lp .moonwrap{display:none}}
+.lp .moonwrap{position:relative;aspect-ratio:1;width:min(100%,260px);justify-self:center}
+.lp .moon{position:absolute;inset:14%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0%,#E8EBF0 30%,#B9C2CF 62%,#6E7889 100%);box-shadow:0 0 60px rgba(241,239,232,.18);-webkit-mask:radial-gradient(circle at 70% 36%,transparent 41%,#000 41.5%);mask:radial-gradient(circle at 70% 36%,transparent 41%,#000 41.5%)}
+.lp .act .moon{animation:lpMoon 1.6s var(--le) both}
+@keyframes lpMoon{from{opacity:0;transform:translateY(40px) rotate(-25deg) scale(.85)}}
+.lp .orb{position:absolute;inset:0;border-radius:50%;border:1px dashed rgba(230,200,120,.35);animation:spin 26s linear infinite}
+.lp .orb::before{content:"";position:absolute;top:-5px;left:50%;width:10px;height:10px;border-radius:50%;background:var(--lgold);box-shadow:0 0 16px 3px rgba(230,200,120,.6)}
+.lp .orb.o2{inset:-8%;border:1px solid rgba(201,209,220,.08);animation-duration:48s;animation-direction:reverse}
+.lp .orb.o2::before{width:5px;height:5px;top:-3px;background:var(--lsilver)}
+.lp .g{display:grid;gap:12px;margin-top:22px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.lp .cd{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01));border:1px solid var(--lline);border-radius:16px;padding:16px;position:relative}
+.lp .cd b{display:block;font-family:Alexandria,sans-serif;font-weight:600;font-size:16px}
+.lp .cd p{color:var(--lmute);font-size:13.5px;line-height:1.6;margin:6px 0 0}
+.lp .ck svg{width:40px;height:40px;margin-bottom:10px}
+.lp .ck circle{stroke:var(--lline)}
+.lp .ck path{stroke:var(--lgold);stroke-dasharray:40;stroke-dashoffset:40}
+.lp .act .ck path{animation:lpDraw .7s var(--le) both;animation-delay:calc(var(--i)*160ms + 600ms)}
+@keyframes lpDraw{to{stroke-dashoffset:0}}
+.lp .verdict{margin-top:20px;display:flex;align-items:center;gap:12px;color:var(--lsoft);font-size:14.5px}
+.lp .verdict::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--lgold);box-shadow:0 0 12px var(--lgold)}
+.lp .post{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+@media (max-width:700px){.lp .post{grid-template-columns:1fr}}
+.lp .offer{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:12px;min-height:200px;background:radial-gradient(120% 90% at 50% 0%,rgba(230,200,120,.14),transparent 60%),var(--lbg2);border-color:rgba(230,200,120,.35)}
+.lp .offer .bg{font:800 clamp(22px,3vw,36px)/1.1 Alexandria,sans-serif;letter-spacing:.03em}
+.lp .live{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--lgold2);border:1px solid rgba(230,200,120,.4);padding:6px 13px;border-radius:99px}
+.lp .live i{width:7px;height:7px;border-radius:50%;background:#7EE2A8;animation:ping 1.8s infinite}
+.lp .s4{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lp .st .v{font:700 clamp(24px,3vw,38px)/1 Alexandria,sans-serif}
+.lp .st .k{color:var(--lmute);font-size:12.5px;margin-top:6px}
+.lp .chips{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px}
+@media (max-width:700px){.lp .chips{grid-template-columns:1fr 1fr}}
+.lp .chip2{padding:14px;border-radius:14px;background:var(--lcard);border:1px solid var(--lline)}
+.lp .chip2 .k{font-size:11px;color:var(--lmute);letter-spacing:.1em;text-transform:uppercase}
+.lp .chip2 .v{font:700 clamp(17px,2vw,24px) Alexandria,sans-serif;margin-top:4px}
+.lp .chip2.first{background:linear-gradient(135deg,var(--lgold),var(--lgold2));border:0;color:#14161F}
+.lp .chip2.first .k{color:#5A4410}
+.lp .bars{display:grid;gap:12px;margin-top:20px}
+.lp .bar{display:grid;grid-template-columns:minmax(110px,190px) 1fr 60px;gap:14px;align-items:center;font-size:13.5px;color:var(--lsoft)}
+.lp .bar .t{height:8px;border-radius:99px;background:var(--lline);overflow:hidden}
+.lp .bar .f{height:100%;width:var(--w);border-radius:99px;background:linear-gradient(90deg,var(--lgoldD),var(--lgold));transform:scaleX(0);transform-origin:left}
+.lp .act .bar .f{animation:lpGrow 1.3s var(--le) both;animation-delay:calc(var(--i)*140ms + 500ms)}
+@keyframes lpGrow{to{transform:none}}
+.lp .bar .n{font:700 16px Alexandria,sans-serif;color:var(--lmoon);text-align:right}
+.lp .tg{display:inline-flex;background:var(--lcard);border:1px solid var(--lline);border-radius:99px;padding:4px;margin-top:20px}
+.lp .tg span{padding:8px 18px;border-radius:99px;font-size:13px;font-weight:600;color:var(--lsoft)}
+.lp .tg span.on{background:linear-gradient(135deg,var(--lgold),var(--lgold2));color:#14161F}
+.lp .tot{display:flex;align-items:baseline;gap:12px;margin-top:18px}
+.lp .tot b{font:800 clamp(44px,7vw,84px)/.9 Alexandria,sans-serif;color:var(--lgold)}
+.lp .tot span{color:var(--lsoft)}
+.lp .days{display:flex;gap:6px;margin-top:16px;flex-wrap:wrap}
+.lp .days i{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font:600 11px Alexandria,sans-serif;font-style:normal;color:var(--lmute);background:var(--lcard);border:1px solid var(--lline)}
+.lp .days i.on{border-color:var(--lgold);color:var(--lgold2);background:rgba(230,200,120,.08)}
+.lp .eq{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:center;margin-top:22px;text-align:center}
+@media (max-width:700px){.lp .eq{grid-template-columns:1fr}}
+.lp .eq .op{font:300 30px Alexandria,sans-serif;color:var(--lmute)}
+.lp .eq .cd small{display:block;color:var(--lmute);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.lp .eq .cd b{font-size:clamp(22px,2.8vw,32px);margin-top:6px}
+.lp .wk{display:flex;align-items:flex-end;gap:6px;height:80px;margin-top:16px}
+.lp .wk i{flex:1;border-radius:5px 5px 2px 2px;background:linear-gradient(var(--lgold),var(--lgoldD));transform:scaleY(0);transform-origin:bottom}
+.lp .act .wk i{animation:lpGrowY 1s var(--le) both}
+@keyframes lpGrowY{to{transform:none}}
+.lp .nx{display:grid;gap:8px;margin-top:20px}
+.lp .nx div{padding:12px 14px;border-radius:12px;background:var(--lcard);border:1px solid var(--lline);font-size:14px;color:var(--lsoft)}
+.lp .nx span{font:600 11px Alexandria,sans-serif;color:var(--lgold);margin-right:10px;letter-spacing:.1em}
+.lp .nx b{color:var(--lmoon);font-weight:600;margin-right:6px}
+.lp-nav{position:relative;z-index:3;display:flex;justify-content:center;align-items:center;gap:12px;padding:6px 0 18px}
+.lp-nav button{width:38px;height:38px;border-radius:50%;border:1px solid var(--lline);background:rgba(22,26,40,.7);color:var(--lsilver);display:grid;place-items:center;cursor:pointer;transition:background .3s,color .3s}
+.lp-nav button:hover{background:rgba(230,200,120,.12);color:var(--lgold)}
+.lp-dots{display:flex;gap:6px}
+.lp-dots i{width:6px;height:6px;border-radius:99px;background:#3A4158;cursor:pointer;transition:all .5s var(--le)}
+.lp-dots i.on{width:24px;background:var(--lgold)}
+.lp-note{margin:10px 2px 0;font-size:12.5px;color:var(--dim)}
+
 /* ===== live demo templates ===== */
 .proj.demo{grid-column:1/-1;padding:0;opacity:0;transform:translateY(30px)}
 .demo-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line)}
@@ -732,49 +808,46 @@ footer a:hover{color:var(--ink)}
   const D = (ms) => `animation-delay:${ms}ms`;
   const DEMOS = {
     adsreport: () => {
-      const T = ['Campaign plan','Weekly report','Monthly review'];
-      return `<div class="rp" data-rp>
-      <div class="rp-stage">
-        <div class="rp-s on">
-          <span class="rp-k x1">Sample Brand · Campaign plan</span>
-          <div class="rp-h x1" style="--d:1">Launch plan for the <em>new collection</em></div>
-          <div class="rp-row">
-            <div class="rp-c x1" style="--d:2"><small>Objective</small><b>Sales</b><i>orders, not likes</i></div>
-            <div class="rp-c x1" style="--d:3"><small>Audience</small><b>25–34</b><i>main city, interests</i></div>
-            <div class="rp-c x1" style="--d:4"><small>Budget</small><b>EGP X / day</b><i>scaled step by step</i></div>
-            <div class="rp-c x1" style="--d:5"><small>KPI</small><b>Cost / order</b><i>tracked daily</i></div>
-          </div>
-          <div class="rp-list">
-            <div class="x1" style="--d:6"><span>WEEK 1</span><b>Test</b> 3 ad angles on a small budget</div>
-            <div class="x1" style="--d:7"><span>WEEK 2</span><b>Optimize</b> keep the winner, cut the rest</div>
-            <div class="x1" style="--d:8"><span>WEEK 3–4</span><b>Scale</b> raise budget on what brings orders</div>
-          </div>
-        </div>
-        <div class="rp-s">
-          <span class="rp-k x1">Sample Brand · Weekly report</span>
-          <div class="rp-h x1" style="--d:1">Week 2: <em>what moved</em></div>
-          <div class="rp-row">
-            <div class="rp-c x1" style="--d:2"><small>Reach</small><b>48.2K</b><i>▲ vs week 1</i></div>
-            <div class="rp-c x1" style="--d:3"><small>Clicks</small><b>1,930</b><i>CTR 4.0%</i></div>
-            <div class="rp-c x1" style="--d:4"><small>Orders</small><b>64</b><i>from ads</i></div>
-            <div class="rp-c x1" style="--d:5"><small>Cost / order</small><b>EGP 58</b><i>▼ vs week 1</i></div>
-          </div>
-          <div class="rp-bars x1" style="--d:6;margin-top:18px">${[38,46,41,58,63,72,80].map((h,i)=>`<i style="height:${h}%;transition-delay:${450+i*70}ms"></i>`).join('')}</div>
-        </div>
-        <div class="rp-s">
-          <span class="rp-k x1">Sample Brand · Monthly review</span>
-          <div class="rp-h x1" style="--d:1">Next month: <em>what we change</em></div>
-          <div class="rp-list">
-            <div class="x1" style="--d:2"><span>01</span><b>Scale the winner</b> raise budget on the best ad gradually</div>
-            <div class="x1" style="--d:3"><span>02</span><b>Pause the weakest</b> stop ads above the target cost per order</div>
-            <div class="x1" style="--d:4"><span>03</span><b>Test new creative</b> 2 new angles against the current best</div>
-            <div class="x1" style="--d:5"><span>04</span><b>Fix the funnel</b> faster replies to messages, clearer offer</div>
-          </div>
-        </div>
-      </div>
-      <div class="rp-nav"><div class="rp-tabs">${T.map((t,i)=>`<button type="button" aria-pressed="${i===0}" data-i="${i}">${t}</button>`).join('')}</div><div class="rp-time"><i class="run"></i></div></div>
-      <p class="rp-note">Fictional brand and numbers. This shows the format of the plans and reports clients receive.</p>
-      </div>`;
+      const ck = '<svg viewBox="0 0 52 52" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M16 27l7 7 13-15"/></svg>';
+      const S = [
+`<div class="cover"><div><span class="eb rr">Ad plan · Season offer</span>
+  <h4 class="big rr" style="--i:1">Launch plan for the <span class="shine">season offer</span></h4>
+  <p class="lead rr" style="--i:2">One offer, one platform, a small daily budget, and one number that decides everything: cost per order.</p>
+  <div class="pills"><span class="pill pp" style="--i:3">Platform <b>Instagram</b></span><span class="pill pp" style="--i:4">Budget <b>EGP 200 / day</b></span><span class="pill pp" style="--i:5">KPI <b>Cost per order</b></span></div></div>
+  <div class="moonwrap"><div class="orb o2"></div><div class="orb"></div><div class="moon"></div></div></div>`,
+`<span class="eb rr">01 · The decision</span><h4 class="rr" style="--i:1">Start with the <span class="gold">offer post</span></h4>
+  <div class="g"><div class="cd ck rr" style="--i:2">${ck}<b>The offer is live</b><p>Confirmed running for the whole campaign.</p></div>
+  <div class="cd ck rr" style="--i:3">${ck}<b>Stock is ready</b><p>Orders ship the same day they come in.</p></div>
+  <div class="cd ck rr" style="--i:4">${ck}<b>Buying signals</b><p>Shares and saves are the strongest intent in the report.</p></div></div>
+  <p class="verdict rr" style="--i:5">While the offer runs, it is ad #1. Reels wait as backups.</p>`,
+`<span class="eb rr">02 · The ad post</span><h4 class="rr" style="--i:1">The post we put money behind</h4>
+  <div class="post"><div class="cd offer pp" style="--i:2"><span class="live"><i></i>Still live</span><span class="bg">SEASON<br>OFFER</span><span style="color:var(--lmute);font-size:12.5px">Boost the original post, not a copy</span></div>
+  <div class="s4"><div class="cd st rr" style="--i:3"><div class="v" data-count="6180">0</div><div class="k">Views</div></div><div class="cd st rr" style="--i:4"><div class="v" data-count="92">0</div><div class="k">Engagements</div></div>
+  <div class="cd st rr" style="--i:5"><div class="v gold" data-count="22">0</div><div class="k">Shares</div></div><div class="cd st rr" style="--i:6"><div class="v gold" data-count="9">0</div><div class="k">Saves</div></div></div></div>`,
+`<span class="eb rr">03 · Targeting</span><h4 class="rr" style="--i:1">Who sees the ad?</h4>
+  <div class="chips"><div class="chip2 first pp" style="--i:2"><div class="k">Platform</div><div class="v">Instagram</div></div><div class="chip2 pp" style="--i:3"><div class="k">Audience</div><div class="v">Women</div></div><div class="chip2 pp" style="--i:4"><div class="k">Age</div><div class="v">25–34</div></div><div class="chip2 pp" style="--i:5"><div class="k">Location</div><div class="v">Cairo</div></div></div>
+  <div class="bars rr" style="--i:6"><div class="bar"><span>Views from Instagram</span><div class="t"><div class="f" style="--w:88%;--i:0"></div></div><span class="n">88%</span></div>
+  <div class="bar"><span>Audience that is women</span><div class="t"><div class="f" style="--w:78%;--i:1"></div></div><span class="n">78%</span></div>
+  <div class="bar"><span>Age 25–34</span><div class="t"><div class="f" style="--w:46%;--i:2"></div></div><span class="n">46%</span></div></div>`,
+`<span class="eb rr">04 · Budget</span><h4 class="rr" style="--i:1">EGP 200 a day. <span class="gold">Pick the length.</span></h4>
+  <div class="tg rr" style="--i:2"><span class="on">5 days · main plan</span><span>3 days · smaller start</span></div>
+  <div class="tot rr" style="--i:3"><b data-count="1000">0</b><span>EGP total</span></div>
+  <div class="days rr" style="--i:4">${[1,2,3,4,5].map(d=>`<i class="on">Day ${d}</i>`).join('')}</div>
+  <p class="verdict rr" style="--i:5">Good results? Raise the budget step by step, never all at once.</p>`,
+`<span class="eb rr">05 · Measuring</span><h4 class="rr" style="--i:1">What did each order <span class="gold">cost?</span></h4>
+  <div class="eq"><div class="cd rr" style="--i:2"><small>Spend</small><b>EGP 1,000</b></div><span class="op rr" style="--i:3">÷</span><div class="cd rr" style="--i:4"><small>Orders</small><b data-count="16">0</b></div><span class="op rr" style="--i:5">=</span><div class="cd rr" style="--i:6;border-color:rgba(230,200,120,.4)"><small>Cost per order</small><b class="gold">EGP 63</b></div></div>
+  <div class="g"><div class="cd rr" style="--i:7"><b class="gold">Good →</b><p>Scale gradually on the same post while the offer lasts.</p></div><div class="cd rr" style="--i:8"><b>Not enough →</b><p>Switch to the backup reel and test a new angle.</p></div></div>`,
+`<span class="eb rr">06 · Weekly report</span><h4 class="rr" style="--i:1">Week 2: <span class="gold">what moved</span></h4>
+  <div class="g"><div class="cd st rr" style="--i:2"><div class="v" data-count="48200">0</div><div class="k">Reach</div></div><div class="cd st rr" style="--i:3"><div class="v" data-count="1930">0</div><div class="k">Clicks · CTR 4.0%</div></div><div class="cd st rr" style="--i:4"><div class="v gold" data-count="64">0</div><div class="k">Orders from ads</div></div><div class="cd st rr" style="--i:5"><div class="v">EGP 58</div><div class="k">Cost per order ▼</div></div></div>
+  <div class="wk">${[36,44,40,56,62,74,86].map((h,i)=>`<i style="height:${h}%;animation-delay:${600+i*80}ms"></i>`).join('')}</div>`,
+`<span class="eb rr">07 · Monthly review</span><h4 class="rr" style="--i:1">Next month, <span class="shine">what we change</span></h4>
+  <div class="nx"><div class="rr" style="--i:2"><span>01</span><b>Scale the winner.</b>Raise budget on the best ad gradually.</div><div class="rr" style="--i:3"><span>02</span><b>Pause the weakest.</b>Stop ads above the target cost per order.</div><div class="rr" style="--i:4"><span>03</span><b>Test new creative.</b>Two new angles against the current best.</div><div class="rr" style="--i:5"><span>04</span><b>Fix the funnel.</b>Faster replies to messages and a clearer offer.</div></div>`
+      ];
+      return `<div class="lp" data-lp><div class="lp-sky"></div><div class="lp-prog"></div>
+        <div class="lp-top"><span class="lp-brand"><i></i>BRANDING</span><span class="lp-count"><b>01</b> / ${String(S.length).padStart(2,'0')}</span></div>
+        <div class="lp-stage">${S.map((h,i)=>`<section class="lp-s${i===0?' act':''}">${h}</section>`).join('')}</div>
+        <div class="lp-nav"><button type="button" data-d="-1" aria-label="Previous slide"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><div class="lp-dots">${S.map((_,i)=>`<i class="${i===0?'on':''}" data-i="${i}"></i>`).join('')}</div><button type="button" data-d="1" aria-label="Next slide"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
+      </div><p class="lp-note">This shows the format of the plans and reports clients receive.</p>`;
     },
     looker: () => {
       const bars = [['Coffee',78],['Water',64],['Ice cream',92],['Snacks',46],['Seafood',58],['Other',30]];
@@ -847,7 +920,7 @@ footer a:hover{color:var(--ink)}
     }
   };
   function demoCard(p, i){
-    return `<div class="proj demo" style="transition-delay:${200+i*110}ms"><div class="demo-head"><div><b>${p.name}</b><small>${p.sub}</small></div><span class="demo-tag">template · sample data</span></div><div class="demo-body">${DEMOS[p.demo]()}</div></div>`;
+    return `<div class="proj demo" style="transition-delay:${200+i*110}ms"><div class="demo-head"><div><b>${p.name}</b><small>${p.sub}</small></div><span class="demo-tag">${p.tag||'template · sample data'}</span></div><div class="demo-body">${DEMOS[p.demo]()}</div></div>`;
   }
 
   const WORK = {
@@ -864,7 +937,7 @@ footer a:hover{color:var(--ink)}
       {text:true,url:'https://www.facebook.com/llunarsilver',name:'Lunar Silver Accessories',sub:'Facebook page: content plan, scheduling and page growth'},
       {text:true,url:'https://www.facebook.com/themarketol',name:'The Market',sub:'Facebook page for an online store of premium brands'}]},
     ads:{t:'Paid Ads & Media Buying',d:'Campaigns planned, launched and optimized every day to bring in orders.',p:[
-      {demo:'adsreport',name:'What you get: plans and reports',sub:'A campaign plan before launch, a weekly report, and a monthly review with next steps'},
+      {demo:'adsreport',tag:'sample format',name:'What you get: plans and reports',sub:'A campaign plan before launch, a weekly report, and a monthly review with next steps'},
       {text:true,url:'https://www.facebook.com/llunarsilver',name:'Lunar Silver Accessories',sub:'Ad planning, setup, scheduling and optimization'},
       {text:true,url:'https://www.facebook.com/themarketol',name:'The Market',sub:'Paid social campaigns for premium food and beverage brands'}]},
     reporting:{t:'Reporting & Dashboards',d:'Client dashboards are private, so these are templates of what I build, with sample data.',p:[
@@ -896,11 +969,16 @@ footer a:hover{color:var(--ink)}
     }).join('');
     modal.classList.add('open'); document.body.style.overflow='hidden';
     clearInterval(phoneTimer); clearInterval(rpTimer);
-    const rp=mP.querySelector('[data-rp]');
-    if(rp){ const sl=[...rp.querySelectorAll('.rp-s')], tb=[...rp.querySelectorAll('.rp-tabs button')], bar=rp.querySelector('.rp-time i'); let k=0;
-      const show=n=>{ k=n; sl.forEach((x,j)=>{x.classList.toggle('on',j===n);x.classList.toggle('past',j<n);}); tb.forEach((b,j)=>b.setAttribute('aria-pressed',j===n)); bar.classList.remove('run'); void bar.offsetWidth; bar.classList.add('run'); };
-      tb.forEach((b,j)=>b.addEventListener('click',()=>{ show(j); clearInterval(rpTimer); rpTimer=setInterval(()=>show((k+1)%sl.length),4500); }));
-      rpTimer=setInterval(()=>show((k+1)%sl.length),4500); }
+    const lp=mP.querySelector('[data-lp]');
+    if(lp){ const sl=[...lp.querySelectorAll('.lp-s')], dt=[...lp.querySelectorAll('.lp-dots i')], cnt=lp.querySelector('.lp-count b'), pr=lp.querySelector('.lp-prog'); let k=0, hover=false;
+      const cu=root=>root.querySelectorAll('[data-count]').forEach(el=>{ const end=+el.dataset.count, t0=performance.now(); (function st(t){ const q=Math.min(1,(t-t0)/1400), e=1-Math.pow(1-q,4); el.textContent=Math.round(end*e).toLocaleString('en-US'); if(q<1) requestAnimationFrame(st); })(t0); });
+      const show=n=>{ k=(n+sl.length)%sl.length; sl.forEach((x,j)=>{x.classList.toggle('act',j===k);x.classList.toggle('past',j<k);}); dt.forEach((d,j)=>d.classList.toggle('on',j===k)); cnt.textContent=String(k+1).padStart(2,'0'); pr.style.width=((k+1)/sl.length*100)+'%'; cu(sl[k]); };
+      const restart=()=>{ clearInterval(rpTimer); rpTimer=setInterval(()=>{ if(!hover) show(k+1); },5000); };
+      lp.querySelectorAll('[data-d]').forEach(b=>b.addEventListener('click',()=>{ show(k+ +b.dataset.d); restart(); }));
+      dt.forEach((d,j)=>d.addEventListener('click',()=>{ show(j); restart(); }));
+      lp.addEventListener('mouseenter',()=>hover=true); lp.addEventListener('mouseleave',()=>hover=false);
+      let tx=null; lp.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true}); lp.addEventListener('touchend',e=>{ if(tx===null) return; const dx=e.changedTouches[0].clientX-tx; if(Math.abs(dx)>40){ show(k+(dx<0?1:-1)); restart(); } tx=null; });
+      show(0); restart(); }
     const scr=mP.querySelector('.screens');
     if(scr){ let n=0; const im=[...scr.children]; phoneTimer=setInterval(()=>{ im[n].classList.remove('on'); im[n].classList.add('off'); const prev=im[n]; setTimeout(()=>prev.classList.remove('off'),700); n=(n+1)%im.length; im[n].classList.add('on'); },2400); }
     setTimeout(()=>modal.querySelector('.x').focus(),50);
