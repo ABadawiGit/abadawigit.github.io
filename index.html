@@ -167,6 +167,18 @@ h2 .w > span{display:inline-block;transform:translateY(105%);transition:transfor
 .svc h3{font-family:Syne,sans-serif;font-weight:700;font-size:22px;margin:0;transform:translateZ(30px)}
 .svc p{color:var(--muted);line-height:1.6;font-size:15px;margin:10px 0 0;transform:translateZ(18px)}
 
+/* results row (Mido's card) */
+.res-h{margin:24px 0 0;font:500 12.5px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.results{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}
+@media (max-width:700px){.results{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.res{padding:16px 16px 14px;border-radius:14px;background:#0B0D12;border:1px solid var(--line);opacity:0;transform:translateY(18px);transition:opacity .8s var(--ease),transform .8s var(--ease),border-color .3s}
+.res:hover{border-color:var(--hot)}
+.in .res{opacity:1;transform:none}
+.res b{display:block;font:800 clamp(30px,4vw,42px)/1 Syne,sans-serif;letter-spacing:-.03em;color:var(--hot);white-space:nowrap}
+.res:nth-child(2) b{color:var(--cool)}.res:nth-child(3) b{color:var(--violet)}.res:nth-child(4) b{color:var(--ink)}
+.res span{display:block;color:var(--muted);font-size:13.5px;line-height:1.4;margin-top:8px}
+.res .meter{height:4px;margin-top:12px}
+
 /* languages */
 .langs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:18px}
 .lang{padding:24px 28px;border-radius:22px;background:var(--card);border:1px solid var(--line)}
@@ -393,6 +405,7 @@ footer a:hover{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .reveal{opacity:1;transform:none}
+  .res{opacity:1;transform:none}
 }
 
 /* print / Save PDF */
@@ -425,6 +438,10 @@ footer a:hover{color:var(--ink)}
   .svc .ico{display:none}
   .langs{grid-template-columns:repeat(2,1fr)}
   .meter{display:none}
+  .res{opacity:1!important;transform:none!important;background:#fff;border:1px solid #ddd;padding:10px}
+  .res b{color:#111!important;font-size:20px}
+  .res span{color:#444;font-size:11px}
+  .res-h{color:#444}
   footer{border:0;color:#333;padding:8px 0}
   #skills{background:#fff!important;border:0!important}
   .caret{display:none!important}
@@ -518,7 +535,17 @@ footer a:hover{color:var(--ink)}
           <li>Rebuilt a non-performing legacy web presence into a full Shopify store, a company website, and iOS/Android shopping apps, handling the domain transfer and the full launch.</li>
           <li>Improved online sales and built a base of repeat customers through storefront optimization, campaign tracking, and customer retention.</li>
           <li>Set up Google Workspace and built a Google Sheets CRM plus Looker Studio sales dashboards shared between sales and finance.</li>
+          <li>Nearly doubled organic Google Search clicks (+80%) and nearly tripled search impressions for the online store.</li>
+          <li>Grew the approved Google Shopping catalog from about 80 to 170+ products and more than doubled monthly Shopping product clicks.</li>
+          <li>Grew Google Search impressions for the company website about 2.5x.</li>
         </ul>
+        <p class="res-h">Results · Dec 2024 to Sep 2025</p>
+        <div class="results">
+          <div class="res" style="transition-delay:.15s"><b data-to="2.8">2.8×</b><span>Store search impressions</span><div class="meter" style="--v:93%"><i></i></div></div>
+          <div class="res" style="transition-delay:.27s"><b data-to="2.3">2.3×</b><span>Google Shopping product clicks</span><div class="meter" style="--v:77%"><i></i></div></div>
+          <div class="res" style="transition-delay:.39s"><b data-to="2.6">2.6×</b><span>Company site search impressions</span><div class="meter" style="--v:87%"><i></i></div></div>
+          <div class="res" style="transition-delay:.51s"><b data-to="1.8">1.8×</b><span>Store search clicks</span><div class="meter" style="--v:60%"><i></i></div></div>
+        </div>
         <div class="tags"><span>n8n + AI</span><span>Meta Ads</span><span>Shopify</span><span>iOS/Android</span><span>Odoo</span><span>Looker Studio</span><span>Google Workspace</span></div>
         <div class="proofs">
           <button type="button" class="proof" data-img="assets/mol-shop.png" data-url="https://www.mol-shop.com" data-name="The Market · mol-shop.com" data-sub="Shopify store and apps" data-hover>
@@ -945,6 +972,26 @@ footer a:hover{color:var(--ink)}
     rail();
   }
   addEventListener('scroll', onScroll, {passive:true}); onScroll();
+})();
+</script>
+<script>
+/* count-up for the Mido's results row */
+(() => {
+  const box = document.querySelector('.results'); if (!box) return;
+  const ns = [...box.querySelectorAll('b[data-to]')];
+  const fin = () => ns.forEach(b => b.textContent = (+b.dataset.to).toFixed(1) + '×');
+  addEventListener('beforeprint', fin);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  ns.forEach(b => b.textContent = '1.0×');
+  const io = new IntersectionObserver(es => {
+    if (!es.some(e => e.isIntersecting)) return; io.disconnect();
+    ns.forEach((b, i) => {
+      const to = +b.dataset.to, st = performance.now() + 400 + i*120, d = 1400;
+      const t = now => { const p = Math.min(1, Math.max(0, (now-st)/d)), e = 1 - Math.pow(1-p, 3); b.textContent = (1 + (to-1)*e).toFixed(1) + '×'; if (p < 1) requestAnimationFrame(t); };
+      requestAnimationFrame(t);
+    });
+  }, {threshold:.3});
+  io.observe(box);
 })();
 </script>
 </body>
