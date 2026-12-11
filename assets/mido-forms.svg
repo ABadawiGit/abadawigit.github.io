@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1172 540" width="1172" height="540" role="img" aria-label="Google Forms built for sales and internal workflows: recreated mockup, fields blurred">
+<defs><filter id="b" x="-5%" y="-40%" width="110%" height="180%"><feGaussianBlur stdDeviation="2.4"/></filter></defs>
+<rect width="1172" height="540" rx="14" fill="#f0ebf8"/>
+<text x="20" y="36" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="600" fill="#202124">Google Forms for sales and internal workflows</text>
+<text x="1152" y="36" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" fill="#5f6368" text-anchor="end">Recreated mockup · fields blurred</text>
+<rect x="20" y="66" width="268" height="212" rx="10" fill="#fff"/>
+<path d="M20 76 a10 10 0 0 1 10 -10 h248 a10 10 0 0 1 10 10 v0 h-268 z" fill="#673ab7"/><rect x="20" y="74" width="268" height="2" fill="#673ab7"/>
+<text x="36" y="104" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" fill="#202124">Sales Order (B2B)</text>
+<g filter="url(#b)">
+<rect x="36" y="118" width="128" height="8" rx="4" fill="#5f6368" opacity="0.5"/>
+<rect x="36" y="134" width="236" height="1.5" fill="#9aa0a6"/>
+<rect x="36" y="151" width="78" height="8" rx="4" fill="#5f6368" opacity="0.5"/>
+<rect x="36" y="167" width="236" height="1.5" fill="#9aa0a6"/>
+<rect x="36" y="184" width="130" height="8" rx="4" fill="#5f6368" opacity="0.5"/>
+<rect x="36" y="200" width="236" height="1.5" fill="#9aa0a6"/>
+<rect x="36" y="217" width="81" height="8" rx="4" fill="#5f6368" opacity="0.5"/>
+<rect x="36" y="233" width="236" height="1.5" fill="#9aa0a6"/>
+</g>
+<rect x="214" y="244" width="58" height="22" rx="4" fill="#673ab7" opacity=".85"/><text x="243" y="259" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" fill="#fff" text-anchor="middle">Submit</text>
+<rect x="308" y="66" width="268" height="212" rx="10" fill="#fff"/>
+<path d="M308 76 a10 10 0 0 1 10 -10 h248 a10 10 0 0 1 10 10 v0 h-268 z" fill="#673ab7"/><rect x="308" y="74" width="268" height="2" fill="#673ab7"/>
+<text x="324" y="104" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" fill="#202124">Sales Order (Online)</text>
+<g filter="url(#b)">
+<rect x="324" y="118" width="149" height="8" rx="4" fill="#5f6368" opacity="0.5"/>
+<rect x="324" y="134" width="236" height="1.5" fill="#9aa0a6"/>
+<rect x="324" y="151" width="86" height="8" rx="4" fill="#5f6368" opacity="0.5"/>
+<rect x="324" y="167" width="236" height="1.5" fill="#9aa0a6"/>
+<rect x="324" y="184" width="140" height="8" rx="4" fill="#5f6368" opacity="0.5"/>
+<rect x="324" y="200" width="236" height="1.5" fill="#9aa0a6"/>
+<rect x="324" y="217" width="72" height="8" rx="4" fill="#5f6368" opacity="0.5"/>
+<rect x="324" y="233" width="236" height="1.5" fill="#9aa0a6"/>
+</g>
+<rect x="502" y="244" width="58" height="22" rx="4" fill="#673ab7" opacity=".85"/><text x="531" y="259" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" fill="#fff" text-anchor="middle">Submit</text>
+<rect x="596" y="66" width="268" height="212" rx="10" fill="#fff"/>
+<path d="M596 76 a10 10 0 0 1 10 -10 h248 a10 10 0 0 1 10 10 v0 h-268 z" fill="#673ab7"/><rect x="596" y="74" width="268" height="2" fill="#673ab7"/>
+<text x="612" y="104" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" fill="#202124">Order Form</text>
+<g filter="url(#b)">
+<rect x="612" y="122" width="87" height="8" rx="4" fill="#5f6368" opacity="0.5"/>
+<rect x="612" y="138" width="236" height="1.5" fill="#9aa0a6"/>
+<rect x="612" y="166" width="110" height="8" rx="4" fill="#5f6368" opacity="0.5"/>
+<rect x="612" y="182" width="236" height="1.5" fill="#9aa0a6"/>
+<rect x="612" y="210" width="131" height="8" rx="4" fill="#5f6368" opacity="0.5"/>
+<rect x="612" y="226" width="236" height="1.5" fill="#9aa0a6"/>
+</g>
+<rect x="790" y="244" width="58" height="22" rx="4" fill="#673ab7" opacity=".85"/><text x="819" y="259" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" fill="#fff" text-anchor="middle">Submit</text>
+<rect x="884" y="66" width="268" height="212" rx="10" fill="#fff"/>
+<path d="M884 76 a10 10 0 0 1 10 -10 h248 a10 10 0 0 1 10 10 v0 h-268 z" fill="#673ab7"/><rect x="884" y="74" width="268" height="2" fill="#673ab7"/>
+<text x="900" y="104" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" fill="#202124">Exhibition Visitor Sign-up</text>
+<g filter="url(#b)">
+<rect x="900" y="118" width="96" height="8" rx="4" fill="#5f6368" opacity="0.5"/>
+<rect x="900" y="134" width="236" height="1.5" fill="#9aa0a6"/>
+<rect x="900" y="151" width="114" height="8" rx="4" fill="#5f6368" opacity="0.5"/>
+<rect x="900" y="167" width="236" height="1.5" fill="#9aa0a6"/>
+<rect x="900" y="184" width="137" height="8" rx="4" fill="#5f6368" opacity="0.5"/>
+<rect x="900" y="200" width="236" height="1.5" fill="#9aa0a6"/>
+<rect x="900" y="217" width="75" height="8" rx="4" fill="#5f6368" opacity="0.5"/>
+<rect x="900" y="233" width="236" height="1.5" fill="#9aa0a6"/>
+</g>
+<rect x="1078" y="244" width="58" height="22" rx="4" fill="#673ab7" opacity=".85"/><text x="1107" y="259" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" fill="#fff" text-anchor="middle">Submit</text>
+<rect x="20" y="298" width="268" height="212" rx="10" fill="#fff"/>
+<path d="M20 308 a10 10 0 0 1 10 -10 h248 a10 10 0 0 1 10 10 v0 h-268 z" fill="#673ab7"/><rect x="20" y="306" width="268" height="2" fill="#673ab7"/>
+<text x="36" y="336" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" fill="#202124">Task Form</text>
+<g filter="url(#b)">
+<rect x="36" y="354" width="129" height="8" rx="4" fill="#5f6368" opacity="0.5"/>
+<rect x="36" y="370" width="236" height="1.5" fill="#9aa0a6"/>
+<rect x="36" y="398" width="142" height="8" rx="4" fill="#5f6368" opacity="0.5"/>
+<rect x="36" y="414" width="236" height="1.5" fill="#9aa0a6"/>
+<rect x="36" y="442" width="123" height="8" rx="4" fill="#5f6368" opacity="0.5"/>
+<rect x="36" y="458" width="236" height="1.5" fill="#9aa0a6"/>
+</g>
+<rect x="214" y="476" width="58" height="22" rx="4" fill="#673ab7" opacity=".85"/><text x="243" y="491" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" fill="#fff" text-anchor="middle">Submit</text>
+<rect x="308" y="298" width="268" height="212" rx="10" fill="#fff"/>
+<path d="M308 308 a10 10 0 0 1 10 -10 h248 a10 10 0 0 1 10 10 v0 h-268 z" fill="#673ab7"/><rect x="308" y="306" width="268" height="2" fill="#673ab7"/>
+<text x="324" y="336" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" fill="#202124">Work Request</text>
+<g filter="url(#b)">
+<rect x="324" y="354" width="135" height="8" rx="4" fill="#5f6368" opacity="0.5"/>
+<rect x="324" y="370" width="236" height="1.5" fill="#9aa0a6"/>
+<rect x="324" y="398" width="111" height="8" rx="4" fill="#5f6368" opacity="0.5"/>
+<rect x="324" y="414" width="236" height="1.5" fill="#9aa0a6"/>
+<rect x="324" y="442" width="136" height="8" rx="4" fill="#5f6368" opacity="0.5"/>
+<rect x="324" y="458" width="236" height="1.5" fill="#9aa0a6"/>
+</g>
+<rect x="502" y="476" width="58" height="22" rx="4" fill="#673ab7" opacity=".85"/><text x="531" y="491" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" fill="#fff" text-anchor="middle">Submit</text>
+<rect x="596" y="298" width="268" height="212" rx="10" fill="#fff"/>
+<path d="M596 308 a10 10 0 0 1 10 -10 h248 a10 10 0 0 1 10 10 v0 h-268 z" fill="#673ab7"/><rect x="596" y="306" width="268" height="2" fill="#673ab7"/>
+<text x="612" y="336" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" fill="#202124">Website Page Creation</text>
+<g filter="url(#b)">
+<rect x="612" y="354" width="140" height="8" rx="4" fill="#5f6368" opacity="0.5"/>
+<rect x="612" y="370" width="236" height="1.5" fill="#9aa0a6"/>
+<rect x="612" y="398" width="80" height="8" rx="4" fill="#5f6368" opacity="0.5"/>
+<rect x="612" y="414" width="236" height="1.5" fill="#9aa0a6"/>
+<rect x="612" y="442" width="82" height="8" rx="4" fill="#5f6368" opacity="0.5"/>
+<rect x="612" y="458" width="236" height="1.5" fill="#9aa0a6"/>
+</g>
+<rect x="790" y="476" width="58" height="22" rx="4" fill="#673ab7" opacity=".85"/><text x="819" y="491" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" fill="#fff" text-anchor="middle">Submit</text>
+<rect x="884" y="298" width="268" height="212" rx="10" fill="#fff"/>
+<path d="M884 308 a10 10 0 0 1 10 -10 h248 a10 10 0 0 1 10 10 v0 h-268 z" fill="#673ab7"/><rect x="884" y="306" width="268" height="2" fill="#673ab7"/>
+<text x="900" y="336" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" fill="#202124">Product Add or Edit</text>
+<g filter="url(#b)">
+<rect x="900" y="354" width="111" height="8" rx="4" fill="#5f6368" opacity="0.5"/>
+<rect x="900" y="370" width="236" height="1.5" fill="#9aa0a6"/>
+<rect x="900" y="398" width="140" height="8" rx="4" fill="#5f6368" opacity="0.5"/>
+<rect x="900" y="414" width="236" height="1.5" fill="#9aa0a6"/>
+<rect x="900" y="442" width="132" height="8" rx="4" fill="#5f6368" opacity="0.5"/>
+<rect x="900" y="458" width="236" height="1.5" fill="#9aa0a6"/>
+</g>
+<rect x="1078" y="476" width="58" height="22" rx="4" fill="#673ab7" opacity=".85"/><text x="1107" y="491" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" fill="#fff" text-anchor="middle">Submit</text>
+</svg>

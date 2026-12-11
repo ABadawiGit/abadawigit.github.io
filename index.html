@@ -179,6 +179,16 @@ h2 .w > span{display:inline-block;transform:translateY(105%);transition:transfor
 .res span{display:block;color:var(--muted);font-size:13.5px;line-height:1.4;margin-top:8px}
 .res .meter{height:4px;margin-top:12px}
 
+.work-proof{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+@media (max-width:700px){.work-proof{grid-template-columns:1fr}}
+.work-proof figure{margin:0;padding:10px;border-radius:14px;background:#0B0D12;border:1px solid var(--line);opacity:0;transform:translateY(18px);transition:opacity .8s var(--ease),transform .8s var(--ease),border-color .3s}
+.work-proof figure.wide{grid-column:1/-1}
+.work-proof figure:hover{border-color:var(--cool)}
+.in .work-proof figure{opacity:1;transform:none}
+.work-proof img{display:block;width:100%;height:auto;border-radius:8px}
+.work-proof figcaption{color:var(--muted);font-size:13px;line-height:1.45;padding:8px 4px 2px}
+.work-proof-note{margin:8px 0 0;color:var(--dim);font-size:12px}
+
 /* languages */
 .langs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:18px}
 .lang{padding:24px 28px;border-radius:22px;background:var(--card);border:1px solid var(--line)}
@@ -405,7 +415,7 @@ footer a:hover{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .reveal{opacity:1;transform:none}
-  .res{opacity:1;transform:none}
+  .res,.work-proof figure{opacity:1;transform:none}
 }
 
 /* print / Save PDF */
@@ -442,6 +452,8 @@ footer a:hover{color:var(--ink)}
   .res b{color:#111!important;font-size:20px}
   .res span{color:#444;font-size:11px}
   .res-h{color:#444}
+  .work-proof figure{opacity:1!important;transform:none!important;background:#fff;border:1px solid #ccc;break-inside:avoid}
+  .work-proof figcaption,.work-proof-note{color:#444}
   footer{border:0;color:#333;padding:8px 0}
   #skills{background:#fff!important;border:0!important}
   .caret{display:none!important}
@@ -550,6 +562,13 @@ footer a:hover{color:var(--ink)}
           <div class="res" style="transition-delay:.39s"><b data-to="2.6">2.6×</b><span>Company site search impressions</span><div class="meter" style="--v:87%"><i></i></div></div>
           <div class="res" style="transition-delay:.51s"><b data-to="1.8">1.8×</b><span>Store search clicks</span><div class="meter" style="--v:60%"><i></i></div></div>
         </div>
+        <p class="res-h">Proof of work · data blurred</p>
+        <div class="work-proof">
+          <figure class="wide" style="transition-delay:.15s"><img src="assets/mido-crm.svg" alt="Sales CRM sheet with one tab per sales rep, all data blurred" loading="lazy"><figcaption>Sales CRM: contacts, products of interest, meetings, status and lead source per sales rep, plus a summary tab.</figcaption></figure>
+          <figure style="transition-delay:.27s"><img src="assets/mido-inventory.svg" alt="Inventory and sales management sheet, all data blurred" loading="lazy"><figcaption>Inventory and sales sheet with stock value and expiry alerts.</figcaption></figure>
+          <figure style="transition-delay:.39s"><img src="assets/mido-forms.svg" alt="Google Forms for sales orders, exhibition sign-ups and internal requests, fields blurred" loading="lazy"><figcaption>Google Forms for orders, exhibition sign-ups and internal requests.</figcaption></figure>
+        </div>
+        <p class="work-proof-note">Recreated from the original files' structure. All data blurred.</p>
         <div class="tags"><span>n8n + AI</span><span>Meta Ads</span><span>Shopify</span><span>iOS/Android</span><span>Odoo</span><span>Looker Studio</span><span>Google Workspace</span></div>
         <div class="proofs">
           <button type="button" class="proof" data-img="assets/mol-shop.png" data-url="https://www.mol-shop.com" data-name="The Market · mol-shop.com" data-sub="Shopify store and apps" data-hover>
