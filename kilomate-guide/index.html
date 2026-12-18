@@ -131,7 +131,25 @@ html[lang=ar] #releases li{margin-block:14px}
 .chapters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px;gap:6px}
 .chapters button{font-size:14px;padding:8px 2px;min-width:0}
 @media(max-width:800px){.hero{grid-template-columns:minmax(0,1fr)}.chapters button{font-size:13px}#watch{padding:10px}}
-</style><header><b dir="ltr"><svg viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3"><circle cx="24" cy="24" r="21"/><path stroke-linecap="round" stroke-width="5" d="M17 12V36M18 24L31 11M19 24L31 36"/></g></svg>KiloMate</b><button id="language"></button><button id="theme"></button></header>
+header .km-brand svg{display:block;width:clamp(168px,24vw,276px);height:auto}header .km-brand{line-height:1;flex-shrink:0}
+@media(max-width:520px){header .km-brand svg{width:clamp(132px,43vw,196px)}header{gap:6px}header button{font-size:13px;padding:7px 8px}}
+@media(max-width:355px){header .km-brand svg{width:125px}header button{padding:6px;font-size:12px}}
+</style><header><b dir="ltr" class="km-brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 365 68" role="img" aria-label="KiloMate">
+<title>KiloMate</title>
+<g fill="none" stroke="currentColor" stroke-linecap="round">
+<circle cx="34" cy="34" r="30.5" stroke-width="3.5"/>
+<path stroke-width="6.8" d="M24 16V52M30 35L46 52M30 35L47 16"/>
+</g>
+<g fill="currentColor" transform="translate(88 11) skewX(-12)" fill-rule="evenodd">
+<path d="M0 3H13V19L24 3H39L23 24L39 47H23L13 30V47H0Z"/>
+<path d="M42 14H54V47H42ZM42 3Q42 0 45 0H52Q55 0 55 3V7Q55 10 52 10H45Q42 10 42 7Z"/>
+<path d="M60 2H72V47H60Z"/>
+<path d="M94 13Q112 13 112 30.5T94 48T76 30.5T94 13ZM94 22Q88 22 88 30.5T94 39T100 30.5T94 22Z"/>
+<path d="M117 47V3H132L142 24L152 3H167V47H154V24L146 40H138L130 24V47Z"/>
+<path d="M187 13Q205 13 205 27V47H194L193 44Q189 48 182 48Q170 48 170 37Q170 26 185 26H193Q193 21 186 21Q180 21 174 24V15Q180 13 187 13ZM193 33H187Q182 33 182 37Q182 40 186 40Q193 40 193 34Z"/>
+<path d="M213 7L225 4V14H235V23H225V34Q225 39 230 39L235 38V46Q231 48 225 48Q213 48 213 36V23H208V14H213Z"/>
+<path d="M273 34H250Q251 40 260 40Q266 40 272 37V45Q267 48 258 48Q238 48 238 31Q238 13 256 13Q275 13 273 34ZM250 27H262Q262 21 256 21Q251 21 250 27Z"/>
+</g></svg></b><button id="language"></button><button id="theme"></button></header>
 <main></main>
 <script>
 const group='https://groups.google.com/g/kilomate-testers',invite='https://play.google.com/apps/testing/com.kilomate.app',store='https://play.google.com/store/apps/details?id=com.kilomate.app',phone='201008229777';
