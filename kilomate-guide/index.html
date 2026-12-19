@@ -140,7 +140,7 @@ body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;back
 main section,main details,.glass{background:linear-gradient(160deg,#ffffff0e,transparent 45%),color-mix(in srgb,var(--panel) 79%,transparent);border:1px solid var(--edge);border-top-color:color-mix(in srgb,var(--accent) 48%,var(--edge));box-shadow:inset 0 1px 1px #ffffff20,0 12px 32px #0002;backdrop-filter:blur(7px)}
 #looks img{display:block;width:auto;max-width:100%;max-height:60vh;margin:16px auto;border-radius:18px;border:1px solid var(--edge)}#looks nav{justify-content:center}#looks{text-align:center}#looks p{max-width:640px;margin:10px auto}.browserHelp{border-inline-start:3px solid var(--accent);padding-inline:14px;margin-block:18px}.browserHelp p{margin:4px 0 12px}.browserHelp input{width:100%;font-size:16px}
 #start:empty{display:none}#start:not(:empty)+main{display:none}#start{max-width:580px;margin:24px auto}#start section{background:linear-gradient(155deg,#ffffff09,transparent),var(--panel)}#start .primary,#start .done{width:100%;justify-content:center;padding:14px;margin:5px auto;text-align:center}#start .done{border-color:var(--accent)}#start details{padding:12px}#start a:not(.primary){font-size:14px}#start progress{width:100%;accent-color:var(--accent);height:7px}#start h2{line-height:1.45}
-</style><header><b dir="ltr" class="km-brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 365 68" role="img" aria-label="KiloMate">
+#drive .driveMock{background:radial-gradient(ellipse at 10% 0%,#ffffff14,transparent 60%),#0b0d11;border:1px solid var(--accent);padding:18px;border-radius:24px;color:#faf8f2;box-shadow:0 5px 20px #0002}#drive .driveMock small,#drive .driveLine b{color:#e2c78a}#drive .driveLine{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0;padding:10px 14px;background:#ffffff09;border-radius:15px;border:1px solid #ffffff28}#drive p{margin:10px 0}#drive .driveMock .primary{font-size:18px}#drive h2{margin-top:0}</style><header><b dir="ltr" class="km-brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 365 68" role="img" aria-label="KiloMate">
 <title>KiloMate</title>
 <g fill="none" stroke="currentColor" stroke-linecap="round">
 <circle cx="34" cy="34" r="30.5" stroke-width="3.5"/>
@@ -235,7 +235,7 @@ let data=[
 ];
 let [label,title,desc,ids]=data[feature],id=ids[screen];
 return `<div class="hero"><div><small>ANDROID　 /　 KILOMATE</small><h1>${tr('عربيتك من غير شاشة؟<br><strong>جرّب موبايلك.</strong>','No dashboard screen?<br><strong>Use your phone.</strong>')}</h1><p>${tr('عملت KiloMate عشان عربيتي مكنش فيها شاشة. كنت عايز الخريطة والمزيكا قدامي، ولما أركن أعرف مشيت كام كيلو وصرفت كام على العربية.','I built KiloMate because my car had no screen. I wanted maps and music together, then a way to check my mileage and costs after parking.')}</p>
-<div class="row"><button class="primary" onclick="location.hash='start'">${tr('ابدأ التثبيت','Start setup')}</button><button onclick="q('#watch').scrollIntoView();q('#film').play().catch(()=>{})">${tr("شوف الفيديو","Watch demo")}</button><button onclick="document.getElementById('looks').scrollIntoView()">${tr('اكتشف التطبيق','Explore the app')}</button><button onclick="location.hash='releases';q('#releases').scrollIntoView()">${tr("إيه الجديد؟","What’s new?")}</button></div></div>
+<div class="row"><button class="primary" onclick="location.hash='start'">${tr('ابدأ التثبيت','Start setup')}</button><a href="#first-drive">${tr('أول مرة تستخدمه؟','First time here?')}</a><button onclick="q('#watch').scrollIntoView();q('#film').play().catch(()=>{})">${tr("شوف الفيديو","Watch demo")}</button><button onclick="document.getElementById('looks').scrollIntoView()">${tr('اكتشف التطبيق','Explore the app')}</button><button onclick="location.hash='releases';q('#releases').scrollIntoView()">${tr("إيه الجديد؟","What’s new?")}</button></div></div>
 <div>${cinema()}<h3 style="margin:12px 0 0">${tr("اختار ثيم الموقع","Choose a site theme")}</h3><div class="skins" dir="ltr">${skins.map((s,j)=>'<button aria-pressed="'+(skin===j)+'" onclick="paint('+j+')"><i style="--sw:'+s[1]+'"></i>'+s[0]+'</button>').join('')}</div><p style="font-size:14px;margin-bottom:0">${tr("الأربع ثيمات دي لمعاينة ألوان الموقع بس. الثيمات المتاحة في KiloMate بتختلف حسب الإصدار، منها OLED Pitch Black، وشكلها وألوانها ممكن تختلف عن اللي هنا.","These four themes preview the website colours. Available themes vary by build and include OLED Pitch Black. Their colours and appearance may differ from this preview.")}</p></div></div>
 <section id="looks" aria-live="polite">${looks()}</section><section id="features"><small>KILOMATE　 /　 0${feature+1}</small><h2>${tr('جولة جوه التطبيق','Inside KiloMate')}</h2><nav>${data.map((s,j)=>'<button aria-pressed="'+(feature===j)+'" onclick="explore('+j+')">'+s[0]+'</button>').join('')}</nav>
 <div class="feature"><div><h2>${title}</h2><p>${desc}</p><div class="row">${ids.map((a,j)=>'<button onclick="explore(feature,'+j+')" aria-pressed="'+(screen===j)+'">'+names[a]+'</button>').join('')}</div><p><button onclick="explore((feature+1)%7)">${tr('التالي','Next')} · ${data[(feature+1)%7][0]}</button></p></div>
@@ -281,7 +281,35 @@ ${rows.map(([v,d,ar,eng,changes,post],j)=>`<details ${j===0?'open':''}><summary>
 }
 
 
-function quick(){
+let driveStep=0
+function driveGo(n){driveStep=n;firstDrive();window.scrollTo(0,0)}
+function firstDrive(){
+ const d=driveStep, T=tr
+ const a=[
+ ['افتح الجراج','Open your garage','وإنت راكن، دوس على علامة العربية فوق في الداشبورد. لو الجراج فاضي هيفتح مباشرة.','While parked, tap the vehicle icon at the top of the dashboard. An empty garage opens directly.','لو ظهرتلك قائمة عربيات، اختار عربيتك. تقدر تفتح Garage من More كمان.','If a list appears, choose your car. You can also open Garage from More.'],
+ ['ضيف أول عربية','Add your first car','في Garage دوس Add vehicle أو Add your first vehicle.','In Garage, tap Add vehicle or Add your first vehicle.','لو عربيتك موجودة، دور على ACTIVE جنبها. لو مش مفعّلة دوس Make active.','Already see your car? Look for ACTIVE next to it, or tap Make active.'],
+ ['سمّي العربية واكتب العدّاد','Name the car and enter mileage','اكتب اسم يسهّل عليك تمييز العربية. انزل لخانة Odometer (km) واكتب إجمالي الكيلومترات اللي على عدّاد العربية، وبعدها Save.','Enter a name, scroll to Odometer (km) and enter the total mileage in kilometres shown on the car’s odometer. Tap Save.','اكتب إجمالي العدّاد، مش مسافة آخر مشوار. لو الحفظ ما تمّش راجع الخانة اللي عليها رسالة خطأ.','Use the total odometer reading, not your last trip distance. Check any field showing an error.'],
+ ['ابدأ وإنت راكن','Start while parked','اتأكد إن عربيتك هي ACTIVE. افتح Trips من علامة الطريق تحت، واضغط Start trip.','Check that your car is ACTIVE. Open Trips using the road icon at the bottom and tap Start trip.','الزر مش شغّال؟ ارجع لـ Garage واختار Make active جنب العربية. لو الرحلة بتتسجّل بالفعل، كمّل للخطوة اللي بعدها.','Button disabled? Open Garage and choose Make active. Already recording? Continue to the next step.'],
+ ['اتأكد إن التسجيل بدأ','Check that recording started','لو أندرويد طلب الموقع، اختار الموقع الدقيق أثناء الاستخدام. استنى كلمة Recording في Trips قبل ما تتحرك. سيب الموبايل لحد ما تركن.','If Android asks, allow precise location while using the app. Look for Recording in Trips before driving. Leave the phone alone until parked.','لو رفضت الإذن، تقدر تفعّله من إعدادات أندرويد ← التطبيقات ← KiloMate ← الأذونات ← الموقع. ارجع لـ Trips وجرّب تاني. بعد بدء التسجيل ممكن يظهر طلب منفصل للإشعارات.','If denied, open Android Settings → Apps → KiloMate → Permissions → Location. Enable precise location and retry in Trips. A separate notification prompt may follow.'],
+ ['أنهِ الرحلة بعد ما تركن','Stop once parked','بعد ما توصل وتركن، افتح Trips واضغط Stop. ده هيفتح شاشة التأكيد.','Once parked at your destination, open Trips and tap Stop to see the confirmation.','من الداشبورد تقدر تضغط على مسافة الرحلة فوق وتختار Finish trip… بدل Stop.','From the dashboard, tap the recorded distance at the top and choose Finish trip… instead.'],
+ ['احفظ المشوار','Save the trip','دوس Save عشان تحتفظ بالرحلة. لو لسه مخلّصتش اختار Keep recording.','Tap Save to keep the trip. If you are not finished, choose Keep recording.','خلي بالك، Discard معناه تجاهل الرحلة من غير حفظ.','Discard ends the trip without saving it.'],
+ ['راجع أول مشوار','Review your first trip','ارجع لـ Trips وانزل لـ History. افتح الرحلة عشان تراجع المسافة والوقت وتضيف اسم أو ملاحظة لو حبيت.','Open Trips, scroll to History and tap the trip to check distance and duration. You can add a name or note.','لو مش لاقيها، اتأكد إنك مختار نفس العربية اللي سجّلت بيها.','If it is missing, check that the car you recorded with is active.']
+ ][d]
+ const row=(k,v)=>'<div class="driveLine"><span>'+k+'</span><b>'+v+'</b></div>'
+ const preview=['Dashboard','Garage','Add vehicle','Trips','Trips','Trips','Finish trip…','Trips'][d]
+ const action=['Garage','Add vehicle','Save','Start trip',T('شفت Recording','I see Recording'),'Stop','Save',T('استكشف باقي التطبيق','Explore more')][d]
+ const car='<svg aria-hidden="true" viewBox="0 0 32 22" width="32" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18V11L7 8 10 2H22L25 8 29 11V18H3ZM7 8H25M6 13H11M21 13H26M7 18V22M25 18V22"/></svg>'
+ const content=[row('Speed','0 km/h'),row('Vehicles','0'),row('Name','Car A')+row('Odometer (km)','42,350'),row('Car A','ACTIVE'),row('Recording','0.0 km'),row('Recording','5.2 km'),row('Car A','5.2 km'),row('History','Car A')+row('5.2 km','18 min')][d]
+ q('#start').innerHTML=`<section id="drive"><div class="row"><small>${T('أول مشوار','First drive')}　 <bdi>${d+1} / 8</bdi></small><a style="margin-inline-start:auto" href="#top">${T('خروج','Exit')}</a></div><progress value="${d+1}" max="8"></progress>
+ <h2 tabindex="-1">${T(a[0],a[1])}</h2><p>${T(a[2],a[3])}</p>
+ <div class="driveMock" dir="ltr"><small>KiloMate　 /　 ${preview}</small>${content}<button class="primary" onclick="driveGo(${d+1})" ${d===7?'hidden style="display:none"':''}>${d===0?car:''}${action}</button>${d===7?'<a class="primary" href="#looks">'+action+'</a>':''}</div>
+ <p style="font-size:14px">${T('تدريب ببيانات تجريبية. الأزرار هنا بتكمّل الشرح بس، ومش بتغيّر حاجة على موبايلك.','Practice with sample data. These controls only advance the guide and never change your phone.')}</p>
+ ${d<3?'<button class="done" onclick="driveGo(3)">'+T('عربيتي مفعّلة بالفعل','My car is already active')+'</button>':''}
+ <details><summary>${T('محتاج مساعدة؟','Need help?')}</summary>${T(a[4],a[5])}</details>
+ <div class="row">${d?'<button onclick="driveGo('+(d-1)+')">'+T('السابق','Back')+'</button>':''}${d===7?'<button onclick="driveGo(0)">'+T('إعادة الجولة','Replay')+'</button>':''}<a href="#start">${T('لسه ما نزّلتش التطبيق','Installation help')}</a></div></section>`
+}
+
+function quick(){if(location.hash==='#first-drive'){firstDrive();return}
 const j=['#start','#test','#download','#installed'].indexOf(location.hash),box=q('#start')
 if(j<0){box.innerHTML='';return}
 const titles=en?['Join the group','Become a tester','Install KiloMate','Ready for your first trip']:['انضم للجروب','انضم للاختبار','نزّل KiloMate','جاهز لأول مشوار']
@@ -292,9 +320,9 @@ const url=[group,invite,store][j],hash=['start','test','download','installed']
 let html='<section><small>'+ (j===3?'✓ KiloMate':tr('خطوة ','Step ')+(j+1)+tr(' من ٣',' of 3'))+'</small><progress max="3" value="'+Math.min(3,j+1)+'"></progress><h2>'+titles[j]+'</h2><p>'+bodyText[j]+'</p>'
 if(j<3)html+='<a class="primary" target="_blank" rel="noopener" href="'+url+'">'+openLabel[j]+' ↗</a><p style="text-align:center;font-size:15px">'+tr('بعد ما تخلص، ارجع هنا ودوس الزر ده','When done, come back and tap below')+'</p><a class="done" href="#'+hash[j+1]+'">✓ '+done[j]+'</a><details><summary>'+tr('اللينك مش شغال؟','Link not working?')+'</summary>'+browserHelp()+'</details>'
 html+='<div class="row">'+(j?'<a href="#'+hash[j-1]+'">'+tr('رجوع','Back')+'</a>':'')+'<a target="_blank" rel="noopener" href="https://wa.me/'+phone+'?text='+encodeURIComponent(tr('محتاج مساعدة مع KiloMate في خطوة ','I need help with KiloMate • ')+titles[j])+'">'+tr('كلّمني واتساب','WhatsApp help')+'</a><a href="#looks">'+tr('جولة في التطبيق','App tour')+'</a><a href="#top">'+tr('الدليل كامل','Full guide')+'</a></div></section>'
-box.innerHTML=html
+box.innerHTML=(j===3?html.replace('<div class="row">','<a class="primary" href="#first-drive">'+tr('جرّب أول مشوار','Try your first trip')+'</a><div class="row">'):html)
 }
-window.onhashchange=()=>{quick();if(q('#start').innerHTML||location.hash==='#top')window.scrollTo(0,0);else if(location.hash==='#looks')q('#looks').scrollIntoView()}
+window.onhashchange=()=>{if(location.hash==="#first-drive")driveStep=0;quick();if(q('#start').innerHTML||location.hash==='#top')window.scrollTo(0,0);else if(location.hash==='#looks')q('#looks').scrollIntoView()}
 function render(){
 quick();
 document.documentElement.lang=en?'en':'ar';document.documentElement.dir=en?'ltr':'rtl';document.body.classList.toggle('light',light);
@@ -303,14 +331,14 @@ const steps=en?[
 ['Group','Join KiloMate Testers'],
 ['Testing','Become a tester'],
 ['Install','Install KiloMate','Open the store link with the same account after accepting. Tap Install, then Open. If you see Update, update first.'],
-['Garage','Set up while parked','In Garage, add or select your car. Return to the dashboard. Try changing the theme in settings and pausing music playing on your phone.'],
+['Garage','Set up while parked','In Garage, choose Add vehicle, enter a name and the odometer in km, then Save. Check for ACTIVE. Return to the dashboard. Try changing the theme in settings and pausing music playing on your phone.'],
 ['Trips','Record a short trip','Before driving, select your car and start recording. Allow location if you want tracking. Leave your phone alone while driving. Once parked, stop recording and check distance and time in Trips.'],
 ['Costs','Log your next fuel stop','Open Fuel on the bottom bar, enter the details from your receipt and save. Check the total. Tell me if anything was hard to find.']
 ]:[
 ['الجروب','انضم لجروب التسترز'],
 ['الاختبار','انضم للاختبار المغلق'],
 ['التثبيت','نزّل KiloMate','بعد قبول الدعوة افتح المتجر بنفس الحساب. اضغط Install أو تثبيت وبعدها Open أو فتح. لو ظهر Update حدّث التطبيق الأول.'],
-['الجراج','جهّز شاشتك وإنت راكن','من Garage أو الجراج ضيف عربيتك أو اختارها. ارجع للداشبورد وجرّب تغيّر شكل الشاشة من إعدادات المظهر. شغّل أغنية على الموبايل وجرّب توقفها من الداشبورد.'],
+['الجراج','جهّز شاشتك وإنت راكن','في Garage دوس Add vehicle واكتب اسم العربية وقراءة العدّاد بالكيلومتر ثم Save. اتأكد من علامة ACTIVE. ارجع للداشبورد وجرّب تغيّر شكل الشاشة من إعدادات المظهر. شغّل أغنية على الموبايل وجرّب توقفها من الداشبورد.'],
 ['الرحلات','جرّب مشوار قصير','قبل ما تتحرك اختار عربيتك وابدأ تسجيل الرحلة. اسمح بالموقع لو حابب تجرّب التتبع. سيب الموبايل طول السواقة. بعد ما تركن انهي التسجيل وراجع المسافة والوقت في Trips.'],
 ['المصاريف','سجّل أول تفويلة','افتح Fuel من الشريط اللي تحت واكتب بيانات التفويلة من الإيصال واحفظها. راجع الإجمالي وقولي إيه أخد منك وقت عشان تلاقيه.']];
 const link=(url,label)=>'<a class="primary" target="_blank" rel="noopener noreferrer" href="'+url+'">'+label+' ↗</a>';
