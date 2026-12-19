@@ -133,6 +133,14 @@ ${feature===4||feature===5?'<small>'+tr('مثال بأرقام افتراضية'
 }
 function releases(link){
 const rows=[
+['1.0.0','19','مشاركة بلاغات Pulse ودليل الاستخدام والإنجازات','Pulse sharing, in-app guide and achievements',[
+['من إعدادات Pulse، فعّل مشاركة البلاغات مع السائقين بعد تسجيل الدخول بحساب Google. المشاركة مقفولة افتراضيًا، وبتشمل البلاغات الجديدة بس.','Sign in with Google and turn on Other drivers in Pulse settings to share new reports. Sharing is off by default. Existing reports stay on your phone.'],
+['تابع أحدث البلاغات من Latest، وأكّد إذا كان الخطر لسه موجود أو انتهى. علامة Pulse بتومض بالأصفر من بعيد وبالأحمر لما تقرّب.','Check Latest for nearby reports and confirm whether a hazard is still there or gone. Pulse flashes yellow at a distance and red as you approach.'],
+['دليل الاستخدام جوّه التطبيق بينقلك للخطوة المطلوبة، وبيحفظ تقدّمك عشان تكمّل من آخر نقطة.','The in-app guide takes you to the control you need and saves your progress so you can pick up where you left off.'],
+['افتح ملفك الشخصي عشان تتابع إنجازاتك ومستواك وتعرف إزاي تفتح الإنجاز الجاي.','Visit your profile to see your level, track achievements and learn how to unlock the next one.'],
+['من إعدادات الموسيقى والتطبيقات، خلّي الإيكولايزر يتفاعل مع المزيكا واضبط الحساسية. الميزة اختيارية وبتطلب إذن الميكروفون من غير تسجيل الصوت أو حفظه أو إرساله.','In Music and apps, let the equalizer follow your music and adjust its sensitivity. This optional feature requires microphone permission. Audio is never recorded, saved or sent.'],
+['درجة الحرارة وحالة الطقس بتظهر أعلى الشاشة. من إعدادات القيادة تقدر تتحكّم في عرض الطقس وبقاء الشاشة منوّرة أثناء تشغيل الموسيقى.','See weather and temperature in the header. Driving settings let you control the weather display and keep the screen on while music plays.'],
+['كارت الخريطة بيتقلب زي باقي الكروت، وفيه تحسينات لثبات الإيكولايزر عند التشغيل والإيقاف.','Flip the map card like any other dashboard card. The equalizer also starts and stops more reliably.']]],
 ['0.9.9','18','الإيكولايزر وبدء الرحلة تلقائيًا','Music equalizer and automatic trips',[
 ['اسحب لسان كارت الخريطة عشان تقلبه لإيكولايزر بيتحرك مع المزيكا.','Swipe the map card tab to reveal an equalizer that responds to your music.'],
 ['المسار بيظهر فورًا، وتقدر تحرّك الخريطة بحرية وتشوف حركة المرور.','Routes appear immediately. Pan freely and check traffic.'],
@@ -200,6 +208,7 @@ function firstDrive(){
  <div class="row">${d?'<button onclick="driveGo('+(d-1)+')">'+T('السابق','Back')+'</button>':''}${d===7?'<button onclick="driveGo(0)">'+T('إعادة الجولة','Replay')+'</button>':''}<a href="#start">${T('لسه ما نزّلتش التطبيق','Installation help')}</a></div></section>`
 }
 
+function supportText(){return tr('دعم اختبار KiloMate\n\nموديل الموبايل وإصدار أندرويد: \nإيه اللي حصل؟\n','KiloMate Testing Support\n\nPhone model and Android version: \nWhat happened?\n')}
 function quick(){if(location.hash==='#first-drive'){firstDrive();return}
 const j=['#start','#test','#download','#installed'].indexOf(location.hash),box=q('#start')
 if(j<0){box.innerHTML='';return}
@@ -210,7 +219,7 @@ const done=en?['I’m a member','I’m a tester','I opened KiloMate']:['أنا �
 const url=[group,invite,store][j],hash=['start','test','download','installed']
 let html='<section><small>'+ (j===3?'✓ KiloMate':tr('خطوة ','Step ')+(j+1)+tr(' من ٣',' of 3'))+'</small><progress max="3" value="'+Math.min(3,j+1)+'"></progress><h2>'+titles[j]+'</h2><p>'+bodyText[j]+'</p>'
 if(j<3)html+='<a class="primary" target="_blank" rel="noopener" href="'+url+'">'+openLabel[j]+' ↗</a><p style="text-align:center;font-size:15px">'+tr('بعد ما تخلص، ارجع هنا ودوس الزر ده','When done, come back and tap below')+'</p><a class="done" href="#'+hash[j+1]+'">✓ '+done[j]+'</a><details><summary>'+tr('اللينك مش شغال؟','Link not working?')+'</summary>'+browserHelp()+'</details>'
-html+='<div class="row">'+(j?'<a href="#'+hash[j-1]+'">'+tr('رجوع','Back')+'</a>':'')+'<a target="_blank" rel="noopener" href="https://wa.me/'+phone+'?text='+encodeURIComponent(tr('محتاج مساعدة مع KiloMate في خطوة ','I need help with KiloMate • ')+titles[j])+'">'+tr('كلّمني واتساب','WhatsApp help')+'</a><a href="#looks">'+tr('جولة في التطبيق','App tour')+'</a><a href="#top">'+tr('الدليل كامل','Full guide')+'</a></div></section>'
+html+='<div class="row">'+(j?'<a href="#'+hash[j-1]+'">'+tr('رجوع','Back')+'</a>':'')+'<a target="_blank" rel="noopener" href="https://wa.me/'+phone+'?text='+encodeURIComponent(supportText())+'">'+tr('كلّمني واتساب','WhatsApp help')+'</a><a href="#looks">'+tr('جولة في التطبيق','App tour')+'</a><a href="#top">'+tr('الدليل كامل','Full guide')+'</a></div></section>'
 box.innerHTML=(j===3?html.replace('<div class="row">','<a class="primary" href="#first-drive">'+tr('جرّب أول مشوار','Try your first trip')+'</a><div class="row">'):html)
 }
 window.onhashchange=()=>{if(location.hash==="#first-drive")driveStep=0;quick();if(q('#start').innerHTML||location.hash==='#top')window.scrollTo(0,0);else if(location.hash==='#looks')q('#looks').scrollIntoView()}
@@ -246,10 +255,10 @@ ${i<5?'<button onclick="go('+(i+1)+')">'+tr('التالي · ','Next · ')+steps
 ${n&&i<3?'<button onclick="go(i)">'+tr('إعادة التجربة','Replay')+'</button>':''}</div></section>
 <h2>${tr('وقفت فين؟','Need help?')}</h2>
 ${issues.map(a=>'<details><summary>'+a[0]+'</summary>'+a[1]+'</details>').join('')}
-<section><h2>${tr('كلّمني على الخاص','Message me privately')}</h2><textarea rows="4"></textarea><div class="row">
+<section><h2>${tr('كلّمني على الخاص','Message me privately')}</h2><textarea rows="6"></textarea><div class="row">
 <button id="wa" class="primary"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#18b65b" d="M2 30l2-8a14 14 0 1 1 6 6Z"/><path fill="white" d="M10 8q-5 4 2 12t12 2l-1-2-5-2-2 2q-4-2-5-5l2-2-2-5Z"/></svg>${tr('افتح واتساب','Open WhatsApp')}</button><button id="copy">${tr('انسخ الرسالة','Copy message')}</button></div><p>${phone?tr('راجع الرسالة قبل ما تبعتها.','Review your message before sending.'):tr('اختار شاتي من واتساب وراجع الرسالة قبل الإرسال.','Choose my chat in WhatsApp and review before sending.')}</p></section>
 ${releases(link)}<footer>${tr('الصفحة مش بتسجل انضمامك ولا تثبيتك. فتح واتساب بينقل نص الرسالة لواتساب.','This guide does not track joins or installs. Opening WhatsApp passes your draft to WhatsApp.')}</footer>`;
-let m=q('textarea');m.value=draft??tr('بخصوص KiloMate، وصلت لخطوة ','KiloMate — I reached ')+steps[i][0]+tr('\nنوع الموبايل وإصدار أندرويد …\nاللي حصل …','\nPhone and Android version …\nWhat happened …');m.oninput=()=>draft=m.value;
+let m=q('textarea');m.value=draft??supportText();m.oninput=()=>draft=m.value;
 q('#wa').onclick=()=>window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(m.value),'_blank','noopener,noreferrer');
 q('#copy').onclick=async e=>{let b=e.currentTarget;try{await navigator.clipboard.writeText(m.value);b.textContent=tr('اتنسخت','Copied')}catch{m.select();b.textContent=tr('اختار نسخ','Select Copy')}};
 }
