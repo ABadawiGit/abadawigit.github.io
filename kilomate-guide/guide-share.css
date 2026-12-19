@@ -141,3 +141,13 @@ main section,main details,.glass{background:linear-gradient(160deg,#ffffff0e,tra
 #looks img{display:block;width:auto;max-width:100%;max-height:60vh;margin:16px auto;border-radius:18px;border:1px solid var(--edge)}#looks nav{justify-content:center}#looks{text-align:center}#looks p{max-width:640px;margin:10px auto}.browserHelp{border-inline-start:3px solid var(--accent);padding-inline:14px;margin-block:18px}.browserHelp p{margin:4px 0 12px}.browserHelp input{width:100%;font-size:16px}
 #start:empty{display:none}#start:not(:empty)+main{display:none}#start{max-width:580px;margin:24px auto}#start section{background:linear-gradient(155deg,#ffffff09,transparent),var(--panel)}#start .primary,#start .done{width:100%;justify-content:center;padding:14px;margin:5px auto;text-align:center}#start .done{border-color:var(--accent)}#start details{padding:12px}#start a:not(.primary){font-size:14px}#start progress{width:100%;accent-color:var(--accent);height:7px}#start h2{line-height:1.45}
 .capture{overflow:hidden;position:relative;border-radius:18px;border:1px solid #8886;direction:ltr;background:#101115}.capture img{position:absolute;top:0;left:0;width:100%;height:auto;max-height:none;display:block}.capture button{position:absolute;background:transparent;border:2px solid #ffca67;box-shadow:0 0 0 1800px #0003,0 0 12px #ffca6777;min-height:0;min-width:0;padding:0;border-radius:12px}.capture button:hover{background:#ffc76818}#drive p{margin:12px 0}#drive h2{margin-top:0}
+.kmGallery{padding-bottom:28px;margin-bottom:32px;border-bottom:1px solid var(--edge)}
+.kmColours{display:grid;grid-template-columns:repeat(6,1fr);max-width:320px;margin:16px auto;justify-items:center}
+#looks .kmColours button{display:grid;place-items:center;width:44px;height:44px;min-width:0;padding:0;background:none;border:0;box-shadow:none;border-radius:50%}
+.kmColours button:before{content:"";width:28px;height:28px;border-radius:50%;background:var(--chip);border:1px solid #8888}
+.kmColours button[aria-pressed=true]:before{outline:2px solid currentColor;outline-offset:3px}
+#looks .kmZoom{display:block;margin:auto;padding:0;background:none;color:inherit;border:none;cursor:zoom-in;box-shadow:none}
+.kmDialog{background:#101116;color:white;border:0;border-radius:20px;padding:10px;max-width:98vw}
+.kmDialog::backdrop{background:#000d}
+#looks #kmLarge{max-height:78dvh;max-width:93vw;margin:0 auto 8px}
+@media(min-width:760px){.kmColours{grid-template-columns:repeat(12,1fr);max-width:610px}}
