@@ -59,3 +59,4 @@ nav.solid{background:rgba(7,8,11,.92)}nav .pill{white-space:nowrap}
 .visit-form .pill{cursor:pointer;font:600 16px Inter,Alexandria,sans-serif}.visit-form .pill:disabled{opacity:.6;cursor:default}.visit-form .visit-note{margin-top:14px;font-size:14px;line-height:1.55;color:var(--muted);max-width:36em}.visit-form .visit-msg{margin-top:12px;font-weight:600;min-height:1.5em}.visit-form+.visit-act{margin-top:14px}
 .visit .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 @media(max-width:860px){.visit-form .pill{width:100%;justify-content:center}}@media(max-width:520px){.visit-fields{grid-template-columns:1fr}}
+.try[dir=rtl] .try-name{font-family:var(--tf);font-weight:var(--tw);letter-spacing:var(--tls);line-height:1}
