@@ -60,5 +60,5 @@
   if(personal||n){const jump=()=>sec.scrollIntoView({behavior:'instant'});jump();addEventListener('load',jump,{once:true})}
 
   /* the 3D code loads only when the section is close */
-  const near=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){near.disconnect();const s=document.createElement('script');s.src='try/object.js';document.body.append(s)}},{rootMargin:'700px'});near.observe(sec);
+  const near=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){near.disconnect();const s=document.createElement('script');s.src='try/object.js?v=9c339b62';document.body.append(s)}},{rootMargin:'700px'});near.observe(sec);
 })();
