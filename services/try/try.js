@@ -3,11 +3,11 @@
   const calm = matchMedia('(prefers-reduced-motion: reduce)'), KINDS = ['jewellery','fashion','food','beauty'], AR = /[\u0600-\u06FF]/, PHONE = '201008229777';
   const TX = {
     en:{title:'Type your brand. Watch it become a store.',text:'Ten seconds, no sign-up. This is how your shop could look and move.',name:'Your brand name',hint:'Type it here',sell:'What do you sell?',
-      jewellery:'Jewellery',fashion:'Fashion',food:'Food',beauty:'Beauty',again:'Start over',want:'I want this store',share:'Copy my link',copied:'Link copied',other:'عربي',brand:'Your Brand',group:'Change what you sell',
+      jewellery:'Jewellery',fashion:'Fashion',food:'Food',beauty:'Beauty',again:'Start over',want:'I want this store',share:'Copy my link',copied:'Link copied',play:'Your logo can move too',other:'عربي',brand:'Your Brand',group:'Change what you sell',
       line:{jewellery:'Made slowly, worn for good.',fashion:'Shape first. Everything else follows.',food:'Baked at six. Gone by noon.',beauty:'Skin that slept eight hours.'},
       msg:(b,k)=>`Hi Ahmed, I tried the store demo on your site. My brand is ${b||'not named yet'} and I sell ${k.toLowerCase()}. I'd like a store like this.`},
     ar:{title:'اكتب اسم محلك وشوفه وهو بيبقى متجر.',text:'عشر ثواني ومن غير تسجيل. كده ممكن يبقى شكل متجرك وحركته.',name:'اسم البراند',hint:'اكتبه هنا',sell:'بتبيع إيه؟',
-      jewellery:'مجوهرات',fashion:'ملابس',food:'أكل ومخبوزات',beauty:'تجميل',again:'من الأول',want:'عايز متجر زي ده',share:'انسخ اللينك بتاعي',copied:'اللينك اتنسخ',other:'English',brand:'اسم محلك',group:'غيّر نوع البيع',
+      jewellery:'مجوهرات',fashion:'ملابس',food:'أكل ومخبوزات',beauty:'تجميل',again:'من الأول',want:'عايز متجر زي ده',share:'انسخ اللينك بتاعي',copied:'اللينك اتنسخ',play:'اللوجو بتاعك كمان ممكن يتحرك',other:'English',brand:'اسم محلك',group:'غيّر نوع البيع',
       line:{jewellery:'معمولة على مهل، وبتعيش معاك.',fashion:'القَصّة الأول، والباقي ييجي وراها.',food:'طالع من الفرن الساعة ستة، وبيخلص قبل الضهر.',beauty:'بشرة نامت تمن ساعات.'},
       msg:(b,k)=>`أهلًا يا أحمد، جربت المتجر اللي على موقعك. البراند بتاعي ${b||'لسه من غير اسم'} وببيع ${k}. عايز متجر زي ده.`}};
   const q = new URLSearchParams(location.search); let lang = q.get('lang')==='ar'?'ar':'en', world = 'studio', busy = null;
@@ -60,5 +60,5 @@
   if(personal||n){const jump=()=>sec.scrollIntoView({behavior:'instant'});jump();addEventListener('load',jump,{once:true})}
 
   /* the 3D code loads only when the section is close */
-  const near=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){near.disconnect();const s=document.createElement('script');s.src='try/object.js?v=9c339b62';document.body.append(s)}},{rootMargin:'700px'});near.observe(sec);
+  const near=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){near.disconnect();const s=document.createElement('script');s.src='try/object.js?v=defbb442';document.body.append(s)}},{rootMargin:'700px'});near.observe(sec);
 })();
