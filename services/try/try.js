@@ -2,7 +2,7 @@
   const root = document.documentElement, sec = document.getElementById('try'), $ = s => sec.querySelector(s), $$ = s => [...sec.querySelectorAll(s)];
   const calm = matchMedia('(prefers-reduced-motion: reduce)'), KINDS = ['jewellery','fashion','food','beauty'], AR = /[\u0600-\u06FF]/, PHONE = '201008229777';
   /* the web app address of the "password by email" Google script; while empty, visitors ask on WhatsApp */
-  const LEADS = '';
+  const LEADS = 'https://script.google.com/macros/s/AKfycbwNRDiQtcuspuDvbuT_VvxQN2u9wcT_HsSczr8Dsh2xaZRR_yOllV2RlFAbuFDVJWmzuQ/exec';
   const TX = {
     en:{title:'Type your brand. Watch it become a store.',text:'Ten seconds, no sign-up. This is how your shop could look and move.',name:'Your brand name',hint:'Type it here',sell:'What do you sell?',
       jewellery:'Jewellery',fashion:'Fashion',food:'Food',beauty:'Beauty',again:'Start over',want:'I want this store',share:'Copy my link',copied:'Link copied',play:'Your logo can move too',vh:'Walk through the whole store.',vp:"Real product pages, sizes and a working cart, on Shopify. Demo stores are locked, so ask me for the password and I'll send it to you.",va:'Ask for the password',vw:'Ask on WhatsApp instead',vq:"Real product pages, sizes and a working cart, on Shopify. The store is locked, so tell me where to send the password.",le:'Your email',lb:'Email me the password',ln:"You'll also get occasional emails from me about online stores. Stop them any time with one tap.",
