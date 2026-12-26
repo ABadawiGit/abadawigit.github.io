@@ -457,6 +457,13 @@ footer a:hover{color:var(--ink)}
   .reveal{opacity:1;transform:none}
 }
 </style>
+<link rel="stylesheet" href="try/try.css">
+<meta property="og:title" content="Type your brand. Watch it become a store.">
+<meta property="og:description" content="Shopify stores, websites and ads by Ahmed Badawi. Try the live demo with your own brand name.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://abadawigit.github.io/services/">
+<meta property="og:image" content="https://abadawigit.github.io/services/try/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 <div class="progress" id="progress"></div>
@@ -465,6 +472,7 @@ footer a:hover{color:var(--ink)}
 <nav id="nav">
   <a class="logo" href="#top"><i></i>Ahmed Badawi</a>
   <div class="navlinks">
+    <a href="#try">Try it</a>
     <a href="#services">Services</a>
     <a href="#work">How it works</a>
     <a href="#process">Process</a>
@@ -485,13 +493,34 @@ footer a:hover{color:var(--ink)}
     <div class="hero-cta">
       <span class="magnet"><a class="big-btn" href="#contact" data-hover>Let's talk
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></span>
-      <span class="magnet"><a class="big-btn ghost" href="#services" data-hover>See services</a></span>
+      <span class="magnet"><a class="big-btn ghost" href="#try" data-hover>Try it with your brand</a></span>
     </div>
   </div>
   <div class="scroll-hint" aria-hidden="true"></div>
 </header>
 
 <div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
+
+<section class="try" id="try" data-world="studio" aria-label="Store demo">
+  <div class="try-obj" data-object data-fallback="Your Brand" aria-hidden="true"></div>
+  <button type="button" class="try-lang" data-t="other">عربي</button>
+  <div class="try-in">
+    <div class="try-start">
+      <h2 class="try-title" data-t="title">Type your brand. Watch it become a store.</h2>
+      <p data-t="text">Ten seconds, no sign-up. This is how your shop could look and move.</p>
+      <form class="try-form">
+        <div><label for="try-brand" data-t="name">Your brand name</label><input id="try-brand" type="text" maxlength="24" autocomplete="organization" spellcheck="false" placeholder="Type it here"></div>
+        <fieldset><legend data-t="sell">What do you sell?</legend><div class="try-kinds"><button data-k="jewellery" data-t="jewellery">Jewellery</button><button data-k="fashion" data-t="fashion">Fashion</button><button data-k="food" data-t="food">Food</button><button data-k="beauty" data-t="beauty">Beauty</button></div></fieldset>
+      </form>
+    </div>
+    <div class="try-shop" hidden>
+      <h2 class="try-name">Your Brand</h2>
+      <div class="try-end"><p></p><div class="try-act"><a href="https://wa.me/201008229777" target="_blank" rel="noopener" data-t="want">I want this store</a><button type="button" data-t="share">Copy my link</button></div></div>
+    </div>
+    <div class="try-bar" role="group" aria-label="Change what you sell" hidden><button type="button" data-k="jewellery" aria-pressed="false"><i></i><b data-t="jewellery">Jewellery</b></button><button type="button" data-k="fashion" aria-pressed="false"><i></i><b data-t="fashion">Fashion</b></button><button type="button" data-k="food" aria-pressed="false"><i></i><b data-t="food">Food</b></button><button type="button" data-k="beauty" aria-pressed="false"><i></i><b data-t="beauty">Beauty</b></button><button type="button" class="again" data-t="again">Start over</button></div>
+  </div>
+  <p class="sr-try" role="status"></p>
+</section>
 
 <section id="services">
   <div class="wrap">
@@ -1008,5 +1037,6 @@ footer a:hover{color:var(--ink)}
   }, {passive:true});
 })();
 </script>
+<script src="try/try.js"></script>
 </body>
 </html>
