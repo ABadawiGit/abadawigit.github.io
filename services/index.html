@@ -457,7 +457,7 @@ footer a:hover{color:var(--ink)}
   .reveal{opacity:1;transform:none}
 }
 </style>
-<link rel="stylesheet" href="try/try.css?v=ca00130d">
+<link rel="stylesheet" href="try/try.css?v=99d6649e">
 <link rel="stylesheet" href="try/skin.css?v=dacd186f">
 <meta property="og:title" content="Type your brand. Watch it become a store.">
 <meta property="og:description" content="Shopify stores, websites and ads by Ahmed Badawi. Try the live demo with your own brand name.">
@@ -530,6 +530,14 @@ footer a:hover{color:var(--ink)}
     <div class="visit-say">
       <h2 data-t="vh">Walk through the whole store.</h2>
       <p class="sub" data-t="vp">Real product pages, sizes and a working cart, on Shopify. Demo stores are locked, so ask me for the password and I'll send it to you.</p>
+      <form class="visit-form" data-lead hidden novalidate>
+        <div class="visit-fields"><p><label for="lead-brand" data-t="name">Your brand name</label><input id="lead-brand" name="brand" type="text" maxlength="40" autocomplete="organization"></p>
+        <p><label for="lead-email" data-t="le">Your email</label><input id="lead-email" name="email" type="email" maxlength="120" autocomplete="email" inputmode="email" required aria-describedby="lead-note lead-msg"></p></div>
+        <p class="hp" aria-hidden="true"><label>Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label></p>
+        <button class="pill hot" type="submit" data-t="lb">Email me the password</button>
+        <p class="visit-note" id="lead-note" data-t="ln">You'll also get occasional emails from me about online stores. Stop them any time with one tap.</p>
+        <p class="visit-msg" id="lead-msg" role="status"></p>
+      </form>
       <div class="visit-act"><a class="pill hot" data-pass href="https://wa.me/201008229777" target="_blank" rel="noopener" data-t="va">Ask for the password</a><a class="pill" data-store href="https://badawi-demo-ar7ee0e4.myshopify.com/" target="_blank" rel="noopener" data-t="vo">I have it, open the store</a></div>
     </div>
     <a class="visit-pic" data-store href="https://badawi-demo-ar7ee0e4.myshopify.com/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="try/store.webp" width="1100" height="1726" loading="lazy" alt=""></a>
@@ -1052,7 +1060,7 @@ footer a:hover{color:var(--ink)}
 })();
 </script>
 <script src="try/logo.js?v=178b29c8"></script>
-<script src="try/try.js?v=3ddcad86"></script>
+<script src="try/try.js?v=c8b6d067"></script>
 <script src="try/bg.js?v=d35cbdf4" defer></script>
 </body>
 </html>

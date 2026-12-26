@@ -1,14 +1,18 @@
 (() => {
   const root = document.documentElement, sec = document.getElementById('try'), $ = s => sec.querySelector(s), $$ = s => [...sec.querySelectorAll(s)];
   const calm = matchMedia('(prefers-reduced-motion: reduce)'), KINDS = ['jewellery','fashion','food','beauty'], AR = /[\u0600-\u06FF]/, PHONE = '201008229777';
+  /* the web app address of the "password by email" Google script; while empty, visitors ask on WhatsApp */
+  const LEADS = '';
   const TX = {
     en:{title:'Type your brand. Watch it become a store.',text:'Ten seconds, no sign-up. This is how your shop could look and move.',name:'Your brand name',hint:'Type it here',sell:'What do you sell?',
-      jewellery:'Jewellery',fashion:'Fashion',food:'Food',beauty:'Beauty',again:'Start over',want:'I want this store',share:'Copy my link',copied:'Link copied',play:'Your logo can move too',vh:'Walk through the whole store.',vp:"Real product pages, sizes and a working cart, on Shopify. Demo stores are locked, so ask me for the password and I'll send it to you.",va:'Ask for the password',vo:'I have it, open the store',
+      jewellery:'Jewellery',fashion:'Fashion',food:'Food',beauty:'Beauty',again:'Start over',want:'I want this store',share:'Copy my link',copied:'Link copied',play:'Your logo can move too',vh:'Walk through the whole store.',vp:"Real product pages, sizes and a working cart, on Shopify. Demo stores are locked, so ask me for the password and I'll send it to you.",va:'Ask for the password',vw:'Ask on WhatsApp instead',vq:"Real product pages, sizes and a working cart, on Shopify. The store is locked, so tell me where to send the password.",le:'Your email',lb:'Email me the password',ln:"You'll also get occasional emails from me about online stores. Stop them any time with one tap.",
+      lead:{wait:'Sending…',ok:e=>'Sent to '+e+'. If you don\'t see it in two minutes, check your spam folder.',email:'That email doesn\'t look right. Check it and try again.',fail:'It didn\'t send. Try again, or ask me on WhatsApp.'},vo:'I have it, open the store',
       ask:b=>'Hi Ahmed, can you send me the password for your demo store?'+(b?' My brand is '+b+'.':''),other:'عربي',brand:'Your Brand',group:'Change what you sell',
       line:{jewellery:'Made slowly, worn for good.',fashion:'Shape first. Everything else follows.',food:'Baked at six. Gone by noon.',beauty:'Skin that slept eight hours.'},
       msg:(b,k)=>`Hi Ahmed, I tried the store demo on your site. My brand is ${b||'not named yet'} and I sell ${k.toLowerCase()}. I'd like a store like this.`},
     ar:{title:'اكتب اسم محلك وشوفه وهو بيبقى متجر.',text:'عشر ثواني ومن غير تسجيل. كده ممكن يبقى شكل متجرك وحركته.',name:'اسم البراند',hint:'اكتبه هنا',sell:'بتبيع إيه؟',
-      jewellery:'مجوهرات',fashion:'ملابس',food:'أكل ومخبوزات',beauty:'تجميل',again:'من الأول',want:'عايز متجر زي ده',share:'انسخ اللينك بتاعي',copied:'اللينك اتنسخ',play:'اللوجو بتاعك كمان ممكن يتحرك',vh:'اتفرج على المتجر كله.',vp:'صفحات المنتجات والمقاسات والسلة، كله شغال على شوبيفاي. متاجر الديمو بتبقى مقفولة، فاطلب مني الباسورد وأبعتهولك.',va:'اطلب الباسورد',vo:'معايا الباسورد، افتح المتجر',
+      jewellery:'مجوهرات',fashion:'ملابس',food:'أكل ومخبوزات',beauty:'تجميل',again:'من الأول',want:'عايز متجر زي ده',share:'انسخ اللينك بتاعي',copied:'اللينك اتنسخ',play:'اللوجو بتاعك كمان ممكن يتحرك',vh:'اتفرج على المتجر كله.',vp:'صفحات المنتجات والمقاسات والسلة، كله شغال على شوبيفاي. متاجر الديمو بتبقى مقفولة، فاطلب مني الباسورد وأبعتهولك.',va:'اطلب الباسورد',vw:'اطلبه على واتساب',vq:'صفحات المنتجات والمقاسات والسلة، كله شغال على شوبيفاي. المتجر مقفول بباسورد، قولي أبعتهولك على إيميل إيه.',le:'الإيميل بتاعك',lb:'ابعتلي الباسورد',ln:'هيوصلك كمان إيميلات مني كل فترة عن المتاجر الأونلاين، وتقدر توقفها في أي وقت بضغطة.',
+      lead:{wait:'بيتبعت…',ok:e=>'اتبعت على '+e+'. لو ما وصلش في دقيقتين، بص في الـ Spam.',email:'الإيميل ده فيه حاجة غلط. راجعه وجرب تاني.',fail:'ما اتبعتش. جرب تاني، أو اطلبه على واتساب.'},vo:'معايا الباسورد، افتح المتجر',
       ask:b=>'أهلًا يا أحمد، ممكن تبعتلي باسورد متجر الديمو؟'+(b?' البراند بتاعي '+b+'.':''),other:'English',brand:'اسم محلك',group:'غيّر نوع البيع',
       line:{jewellery:'معمولة على مهل، وبتعيش معاك.',fashion:'القَصّة الأول، والباقي ييجي وراها.',food:'طالع من الفرن الساعة ستة، وبيخلص قبل الضهر.',beauty:'بشرة نامت تمن ساعات.'},
       msg:(b,k)=>`أهلًا يا أحمد، جربت المتجر اللي على موقعك. البراند بتاعي ${b||'لسه من غير اسم'} وببيع ${k}. عايز متجر زي ده.`}};
@@ -23,14 +27,31 @@
     el.append(sr,box); fit();
   }
   function fit(){const el=$('.try-name'),b=el.querySelector('i');if(!b||!el.clientWidth)return;el.style.fontSize='100px';el.style.fontSize=Math.max(34,Math.min(100*el.clientWidth/(b.offsetWidth||1)*.97,innerHeight*.27))+'px'}
-  const visit=document.getElementById('visit');
+  const visit=document.getElementById('visit'),lead=visit.querySelector('[data-lead]'),said=visit.querySelector('.visit-msg'),brandBox=lead.elements.brand;let state=null;
+  function leadText(){
+    if(!LEADS)return;const t=TX[lang];lead.hidden=false;visit.querySelector('[data-t=vp]').textContent=t.vq;
+    const w=visit.querySelector('[data-pass]');w.textContent=t.vw;w.classList.remove('hot');lead.elements.email.dir='ltr';
+    if(!brandBox.dataset.typed)brandBox.value=root.dataset.brand||'';
+    if(state){const v=t.lead[state.k];said.textContent=typeof v==='function'?v(state.e):v}
+  }
+  const tell=(k,e)=>{state={k,e};leadText()};
+  brandBox.addEventListener('input',()=>brandBox.dataset.typed=1);
+  lead.addEventListener('submit',async ev=>{
+    ev.preventDefault();const f=lead.elements,b=lead.querySelector('button'),mail=f.email.value.trim(),bad=!f.email.checkValidity()||!mail;
+    f.email.setAttribute('aria-invalid',bad);if(bad){tell('email');f.email.focus();return}
+    b.disabled=true;tell('wait');
+    try{const r=await fetch(LEADS,{method:'POST',body:new URLSearchParams({email:mail,brand:f.brand.value,website:f.website.value,world:world==='studio'?'':world,sells:world==='studio'?'':TX.en[world],lang})}),j=await r.json();
+      if(j.ok){tell('ok',mail);f.email.value=''}else{if(j.error==='email')f.email.setAttribute('aria-invalid',true);tell(j.error==='email'?'email':'fail')}}
+    catch(x){tell('fail')}
+    b.disabled=false;
+  });
   function doors(){
     const u=new URL('https://badawi-demo-ar7ee0e4.myshopify.com/');if(root.dataset.brand)u.searchParams.set('brand',root.dataset.brand);if(world!=='studio')u.searchParams.set('world',world);
     visit.querySelectorAll('[data-store]').forEach(a=>a.href=u.href);visit.querySelector('[data-pass]').href='https://wa.me/'+PHONE+'?text='+encodeURIComponent(TX[lang].ask(root.dataset.brand));
   }
   function paint(){
     const t=TX[lang]; sec.lang=lang; sec.dir=lang==='ar'?'rtl':'ltr';
-    [...$$('[data-t]'),...visit.querySelectorAll('[data-t]')].forEach(e=>e.textContent=t[e.dataset.t]); visit.lang=lang; visit.dir=sec.dir; doors(); $('#try-brand').placeholder=t.hint; $('.try-bar').setAttribute('aria-label',t.group);
+    [...$$('[data-t]'),...visit.querySelectorAll('[data-t]')].forEach(e=>e.textContent=t[e.dataset.t]); visit.lang=lang; visit.dir=sec.dir; doors(); leadText(); $('#try-brand').placeholder=t.hint; $('.try-bar').setAttribute('aria-label',t.group);
     $('.try-obj').dataset.fallback=t.brand; sec.dataset.world=world;
     $('.try-start').hidden=world!=='studio'; $('.try-shop').hidden=$('.try-bar').hidden=world==='studio';
     $$('.try-bar [data-k]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===world));
@@ -53,7 +74,7 @@
     if(from)(w==='studio'?$('#try-brand'):$(`.try-bar [data-k=${w}]`)).focus({preventScroll:true});
   }
   $('.try-form').addEventListener('submit',e=>{e.preventDefault();const b=e.submitter;if(b?.dataset.k)go(b.dataset.k,b)});
-  $('#try-brand').addEventListener('input',e=>{const n=clean(e.target.value);if(n)root.dataset.brand=n;else delete root.dataset.brand;doors();emit('demo:brand')});
+  $('#try-brand').addEventListener('input',e=>{const n=clean(e.target.value);if(n)root.dataset.brand=n;else delete root.dataset.brand;doors();leadText();emit('demo:brand')});
   $('.try-bar').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.k||'studio',b)});
   $$('.try-kinds button').forEach(b=>{b.addEventListener('pointerenter',e=>e.pointerType==='mouse'&&emit('demo:peek',b.dataset.k));b.addEventListener('pointerleave',()=>emit('demo:peek',null))});
   $('.try-lang').addEventListener('click',()=>{lang=lang==='en'?'ar':'en';paint();emit('demo:brand')});
