@@ -16,7 +16,8 @@
       ask:b=>'أهلًا يا أحمد، ممكن تبعتلي باسورد متجر الديمو؟'+(b?' البراند بتاعي '+b+'.':''),other:'English',brand:'اسم محلك',group:'غيّر نوع البيع',
       line:{jewellery:'معمولة على مهل، وبتعيش معاك.',fashion:'القَصّة الأول، والباقي ييجي وراها.',food:'طالع من الفرن الساعة ستة، وبيخلص قبل الضهر.',beauty:'بشرة نامت تمن ساعات.'},
       msg:(b,k)=>`أهلًا يا أحمد، جربت المتجر اللي على موقعك. البراند بتاعي ${b||'لسه من غير اسم'} وببيع ${k}. عايز متجر زي ده.`}};
-  const q = new URLSearchParams(location.search); let lang = q.get('lang')==='ar'?'ar':'en', world = 'studio', busy = null;
+  const q = new URLSearchParams(location.search); let from='';try{const f=(q.get('from')||'').toLowerCase();if(/^[a-z0-9-]{1,12}$/.test(f))sessionStorage.from=f;from=sessionStorage.from||''}catch(e){}
+  let lang = q.get('lang')==='ar'?'ar':'en', world = 'studio', busy = null;
   const clean = v => (v||'').replace(/\s+/g,' ').trim().slice(0,24), brand = () => root.dataset.brand || TX[lang].brand;
   const emit = (n,d) => document.dispatchEvent(new CustomEvent(n,{detail:d}));
 
@@ -27,6 +28,7 @@
     el.append(sr,box); fit();
   }
   function fit(){const el=$('.try-name'),b=el.querySelector('i');if(!b||!el.clientWidth)return;el.style.fontSize='100px';el.style.fontSize=Math.max(34,Math.min(100*el.clientWidth/(b.offsetWidth||1)*.97,innerHeight*.27))+'px'}
+  const tag=()=>from?' #'+from:'';
   const visit=document.getElementById('visit'),lead=visit.querySelector('[data-lead]'),said=visit.querySelector('.visit-msg'),brandBox=lead.elements.brand;let state=null;
   function leadText(){
     if(!LEADS)return;const t=TX[lang];lead.hidden=false;visit.querySelector('[data-t=vp]').textContent=t.vq;
@@ -40,14 +42,14 @@
     ev.preventDefault();const f=lead.elements,b=lead.querySelector('button'),mail=f.email.value.trim(),bad=!f.email.checkValidity()||!mail;
     f.email.setAttribute('aria-invalid',bad);if(bad){tell('email');f.email.focus();return}
     b.disabled=true;tell('wait');
-    try{const r=await fetch(LEADS,{method:'POST',body:new URLSearchParams({email:mail,brand:f.brand.value,website:f.website.value,world:world==='studio'?'':world,sells:world==='studio'?'':TX.en[world],lang})}),j=await r.json();
+    try{const r=await fetch(LEADS,{method:'POST',body:new URLSearchParams({email:mail,brand:f.brand.value,website:f.website.value,world:world==='studio'?'':world,sells:[world==='studio'?'':TX.en[world],from&&'from '+from].filter(Boolean).join(' | '),lang})}),j=await r.json();
       if(j.ok){tell('ok',mail);f.email.value=''}else{if(j.error==='email')f.email.setAttribute('aria-invalid',true);tell(j.error==='email'?'email':'fail')}}
     catch(x){tell('fail')}
     b.disabled=false;
   });
   function doors(){
     const u=new URL('https://badawi-demo-ar7ee0e4.myshopify.com/');if(root.dataset.brand)u.searchParams.set('brand',root.dataset.brand);if(world!=='studio')u.searchParams.set('world',world);
-    visit.querySelectorAll('[data-store]').forEach(a=>a.href=u.href);visit.querySelector('[data-pass]').href='https://wa.me/'+PHONE+'?text='+encodeURIComponent(TX[lang].ask(root.dataset.brand));
+    visit.querySelectorAll('[data-store]').forEach(a=>a.href=u.href);visit.querySelector('[data-pass]').href='https://wa.me/'+PHONE+'?text='+encodeURIComponent(TX[lang].ask(root.dataset.brand)+tag());
   }
   function paint(){
     const t=TX[lang]; sec.lang=lang; sec.dir=lang==='ar'?'rtl':'ltr';
@@ -55,7 +57,7 @@
     $('.try-obj').dataset.fallback=t.brand; sec.dataset.world=world;
     $('.try-start').hidden=world!=='studio'; $('.try-shop').hidden=$('.try-bar').hidden=world==='studio';
     $$('.try-bar [data-k]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===world));
-    if(world!=='studio'){$('.try-end p').textContent=t.line[world];$('.try-act a').href=`https://wa.me/${PHONE}?text=${encodeURIComponent(t.msg(root.dataset.brand,t[world]))}`;name()}
+    if(world!=='studio'){$('.try-end p').textContent=t.line[world];$('.try-act a').href=`https://wa.me/${PHONE}?text=${encodeURIComponent(t.msg(root.dataset.brand,t[world])+tag())}`;name()}
   }
   function go(w,from){
     if(w===world)return; busy?.cancel(); const r=sec.getBoundingClientRect(),b=from?.getBoundingClientRect(),x=b?b.left+b.width/2-r.left:r.width/2,y=b?b.top+b.height/2-r.top:r.height/2;
