@@ -23,7 +23,7 @@
 [data-k=jewellery]{--c:#0E3837;--ci:#F4EFE4}[data-k=fashion]{--c:#E6E6E4;--ci:#14110F}[data-k=food]{--c:#FFC529;--ci:#3B1206}[data-k=beauty]{--c:#EBCFC5;--ci:#3A1B1E}
 .try-kinds button{background:var(--c);color:var(--ci)}
 .try-shop{flex:1;display:grid;grid-template-rows:1fr auto;grid-template-columns:minmax(0,1fr);gap:24px}
-.try-name{align-self:center;margin:0;text-align:center;white-space:nowrap;font-family:var(--tf);font-weight:var(--tw);letter-spacing:var(--tls);line-height:1;font-size:20vw;max-width:none}
+.try-name{position:relative;z-index:3;align-self:end;margin:0 0 .08em;text-align:center;white-space:nowrap;font-family:var(--tf);font-weight:var(--tw);letter-spacing:var(--tls);line-height:1;font-size:20vw;max-width:none}
 .try-name i{font-style:normal;display:inline-block}.try-name span{display:inline-block;animation:tryIn 1s calc(.35s + var(--i)*55ms) var(--ease) both}
 [data-world=fashion] .try-name span{animation-name:tryUp;animation-duration:.55s}[data-world=food] .try-name span{animation-name:tryDrop}[data-world=beauty] .try-name span{animation-name:tryBlur}
 @keyframes tryIn{from{opacity:0;transform:translateX(.18em)}}@keyframes tryUp{from{opacity:0;transform:translateY(110%)}}@keyframes tryDrop{0%{opacity:0;transform:translateY(-90%) rotate(-14deg)}60%{opacity:1;transform:translateY(8%) rotate(4deg)}}@keyframes tryBlur{from{opacity:0;filter:blur(16px);transform:scale(1.12)}}
@@ -41,8 +41,10 @@
 .try :focus-visible{outline:2px solid var(--tacc);outline-offset:3px}.try-bar :focus-visible{outline-color:#fff}
 .sr-try{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(max-width:760px){.try-in{padding:84px 20px 24px}.try[data-world=studio] .try-in{padding-top:36svh}.try h2.try-title{font-size:clamp(33px,9.6vw,54px)}.try-start>p{font-size:16px;margin-top:14px}.try-form{gap:18px;margin-top:20px}.try-kinds{display:grid;grid-template-columns:1fr 1fr;width:calc(100vw - 40px)}.try-kinds button{min-height:52px;padding:0 10px}.try-form input{width:calc(100vw - 40px)}
-.try-name{align-self:end}.try-act{width:100%}.try-act a,.try-act button{flex:1 1 100%}.try-bar{align-self:stretch;justify-content:space-between}.try-bar [data-k]{padding:0;width:44px;justify-content:center}.try-bar [data-k] b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.try-bar i{width:20px;height:20px}.try-lang{top:78px}}
+.try-act{width:100%}.try-act a,.try-act button{flex:1 1 100%}.try-bar{align-self:stretch;justify-content:space-between}.try-bar [data-k]{padding:0;width:44px;justify-content:center}.try-bar [data-k] b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.try-bar i{width:20px;height:20px}.try-lang{top:78px}}
 .try-bar b{font-weight:inherit}
 @media(prefers-reduced-motion:reduce){.try *,.try{animation:none!important;transition:none!important}}
 nav.solid{background:rgba(7,8,11,.92)}nav .pill{white-space:nowrap}
 @media(max-width:480px){nav .logo{font-size:16px}nav .pill{min-height:44px;padding:0 15px;font-size:14px}}
+.try .try-name{max-width:none}
+.try-back{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}

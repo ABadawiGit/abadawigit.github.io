@@ -20,7 +20,7 @@
     (AR.test(n)?n.split(/(\s+)/):[...n]).forEach((c,i)=>{const s=document.createElement('span');s.textContent=/^\s+$/.test(c)?'\u00a0':c;s.style.setProperty('--i',i);box.append(s)});
     el.append(sr,box); fit();
   }
-  function fit(){const el=$('.try-name'),b=el.querySelector('i');if(!b||!el.clientWidth)return;el.style.fontSize='100px';el.style.fontSize=Math.max(34,Math.min(100*el.clientWidth/(b.offsetWidth||1)*.97,innerHeight*.46))+'px'}
+  function fit(){const el=$('.try-name'),b=el.querySelector('i');if(!b||!el.clientWidth)return;el.style.fontSize='100px';el.style.fontSize=Math.max(34,Math.min(100*el.clientWidth/(b.offsetWidth||1)*.97,innerHeight*.27))+'px'}
   function paint(){
     const t=TX[lang]; sec.lang=lang; sec.dir=lang==='ar'?'rtl':'ltr';
     $$('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]); $('#try-brand').placeholder=t.hint; $('.try-bar').setAttribute('aria-label',t.group);
